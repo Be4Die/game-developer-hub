@@ -71,3 +71,7 @@ deployments/.env.prod-test
 
 # Lock-файлы LibreOffice / OnlyOffice
 .~lock.*#
+
+# Регистрационные карты конференции: содержат телефоны авторов
+docs/article/Регистрационная_карта_*.docx
+docs/article/src/make_reg_cards.py
