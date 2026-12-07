@@ -278,7 +278,9 @@ func (s *HeartbeatService) syncInstanceStatuses(ctx context.Context, node *domai
 }
 
 // reconcileInstances сравнивает инстансы в БД с реальностью на ноде.
-// Инстансы со статусом Running/Starting, которых нет на ноде, помечаются как Crashed.
+// Инстансы со статусом Running/Starting помечаются как Crashed, если нода о них
+// не знает или сама сообщает статус Crashed (контейнер завершился без участия
+// оркестратора, например после docker kill).
 // Если политика игры требует auto_restart — перезапускает crashed инстанс.
 func (s *HeartbeatService) reconcileInstances(ctx context.Context, node *domain.Node) error {
 	const op = "HeartbeatService.reconcileInstances"
@@ -289,9 +291,9 @@ func (s *HeartbeatService) reconcileInstances(ctx context.Context, node *domain.
 		return fmt.Errorf("%s: list from node: %w", op, err)
 	}
 
-	nodeInstanceSet := make(map[int64]struct{}, len(nodeInstances))
+	nodeStatuses := make(map[int64]domain.InstanceStatus, len(nodeInstances))
 	for _, inst := range nodeInstances {
-		nodeInstanceSet[inst.ID] = struct{}{}
+		nodeStatuses[inst.ID] = inst.Status
 	}
 
 	// Получаем ожидаемые инстансы из БД для этой ноды.
@@ -305,7 +307,10 @@ func (s *HeartbeatService) reconcileInstances(ctx context.Context, node *domain.
 		if inst.Status != domain.InstanceStatusRunning && inst.Status != domain.InstanceStatusStarting {
 			continue
 		}
-		if _, ok := nodeInstanceSet[inst.ID]; !ok {
+		// Stopped с ноды не считается сбоем: так выглядит остановка, которую
+		// оркестратор ещё не успел записать в БД.
+		nodeStatus, ok := nodeStatuses[inst.ID]
+		if !ok || nodeStatus == domain.InstanceStatusCrashed {
 			inst.Status = domain.InstanceStatusCrashed
 			inst.UpdatedAt = now
 			if err := s.instanceRepo.Update(ctx, inst); err != nil {

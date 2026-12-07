@@ -759,8 +759,8 @@ func TestHeartbeatService_ReconcileInstances(t *testing.T) {
 		Status:  domain.NodeStatusOnline,
 	}
 
-	// DB has 3 instances: 10 (Running), 11 (Starting), 12 (Stopped)
-	// Node reports only instance 10.
+	// DB has 5 instances: 10 (Running), 11 (Starting), 12 (Stopped), 13 (Running), 14 (Running).
+	// Node reports 10 (Running), 13 (Crashed — container killed), 14 (Stopped — stop in progress).
 	updatedInstances := make(map[int64]domain.InstanceStatus)
 	instanceRepo := &hbMockInstanceRepo{
 		listByNodeFn: func(ctx context.Context, nodeID int64) ([]*domain.Instance, error) {
@@ -768,6 +768,8 @@ func TestHeartbeatService_ReconcileInstances(t *testing.T) {
 				{ID: 10, NodeID: 1, Status: domain.InstanceStatusRunning},
 				{ID: 11, NodeID: 1, Status: domain.InstanceStatusStarting},
 				{ID: 12, NodeID: 1, Status: domain.InstanceStatusStopped},
+				{ID: 13, NodeID: 1, Status: domain.InstanceStatusRunning},
+				{ID: 14, NodeID: 1, Status: domain.InstanceStatusRunning},
 			}, nil
 		},
 		updateFn: func(ctx context.Context, inst *domain.Instance) error {
@@ -786,6 +788,8 @@ func TestHeartbeatService_ReconcileInstances(t *testing.T) {
 		listInstancesFn: func(ctx context.Context, address, apiKey string) ([]*domain.Instance, error) {
 			return []*domain.Instance{
 				{ID: 10, Status: domain.InstanceStatusRunning},
+				{ID: 13, Status: domain.InstanceStatusCrashed},
+				{ID: 14, Status: domain.InstanceStatusStopped},
 			}, nil
 		},
 	}
@@ -809,6 +813,12 @@ func TestHeartbeatService_ReconcileInstances(t *testing.T) {
 	}
 	if updatedInstances[12] != 0 {
 		t.Errorf("instance 12 should not be updated (already stopped), got status %d", updatedInstances[12])
+	}
+	if updatedInstances[13] != domain.InstanceStatusCrashed {
+		t.Errorf("instance 13 should be marked crashed (node reports crashed), got status %d", updatedInstances[13])
+	}
+	if updatedInstances[14] != 0 {
+		t.Errorf("instance 14 should not be updated (node reports stopped), got status %d", updatedInstances[14])
 	}
 }
 

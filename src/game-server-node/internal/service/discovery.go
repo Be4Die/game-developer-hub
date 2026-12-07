@@ -62,6 +62,8 @@ func (d *DiscoveryService) Heartbeat(ctx context.Context) (*HeartbeatResult, err
 		return nil, err
 	}
 
+	d.markExitedAsCrashed(ctx)
+
 	instances, err := d.storage.GetAllInstances(ctx)
 	if err != nil {
 		return nil, err
@@ -82,8 +84,65 @@ func (d *DiscoveryService) Heartbeat(ctx context.Context) (*HeartbeatResult, err
 }
 
 // GetAllInstances возвращает все зарегистрированные инстансы.
+// Перед ответом сверяет работающие инстансы с Docker, чтобы оркестратор
+// увидел контейнеры, завершившиеся без участия узла.
 func (d *DiscoveryService) GetAllInstances(ctx context.Context) ([]domain.Instance, error) {
+	d.markExitedAsCrashed(ctx)
 	return d.storage.GetAllInstances(ctx)
+}
+
+// markExitedAsCrashed помечает Crashed инстансы, которые записаны как Running,
+// но чей контейнер больше не работает (docker kill, падение процесса сервера).
+// Узел меняет статус только в своих операциях, поэтому без сверки такой
+// инстанс оставался бы Running. Starting и Stopping не трогаются: их контейнер
+// законно может быть не запущен. При ошибке Docker сверка пропускается,
+// чтобы сбой опроса не выдавался за падение всех серверов.
+func (d *DiscoveryService) markExitedAsCrashed(ctx context.Context) {
+	if d.runtime == nil {
+		return
+	}
+
+	instances, err := d.storage.GetAllInstances(ctx)
+	if err != nil {
+		return
+	}
+
+	hasRunning := false
+	for _, inst := range instances {
+		if inst.Status == domain.InstanceStatusRunning {
+			hasRunning = true
+			break
+		}
+	}
+	if !hasRunning {
+		return
+	}
+
+	// ListContainers возвращает только работающие контейнеры.
+	containers, err := d.runtime.ListContainers(ctx)
+	if err != nil {
+		return
+	}
+	alive := make(map[string]struct{}, len(containers))
+	for _, c := range containers {
+		alive[c.ID] = struct{}{}
+	}
+
+	for _, inst := range instances {
+		if inst.Status != domain.InstanceStatusRunning {
+			continue
+		}
+		if _, ok := alive[inst.ContainerID]; ok {
+			continue
+		}
+		// Перечитываем запись: статус мог смениться параллельной операцией.
+		current, err := d.storage.GetInstanceByID(ctx, inst.ID)
+		if err != nil || current.Status != domain.InstanceStatusRunning {
+			continue
+		}
+		current.Status = domain.InstanceStatusCrashed
+		_ = d.storage.RecordInstance(ctx, *current)
+	}
 }
 
 // GetInstance возвращает инстанс по ID. Возвращает ErrNotFound при отсутствии.

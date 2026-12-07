@@ -31,6 +31,8 @@ type stubDiscoveryRuntime struct {
 	expectedContainerID string
 	usageToReturn       domain.ResourcesUsage
 	errToReturn         error
+	aliveContainers     []string
+	listErr             error
 }
 
 func (s *stubDiscoveryRuntime) LoadImage(ctx context.Context, imageTag string, data io.Reader) error {
@@ -76,7 +78,14 @@ func (s *stubDiscoveryRuntime) ContainerStats(ctx context.Context, containerID s
 }
 
 func (s *stubDiscoveryRuntime) ListContainers(ctx context.Context) ([]domain.ContainerInfo, error) {
-	return []domain.ContainerInfo{}, nil
+	if s.listErr != nil {
+		return nil, s.listErr
+	}
+	result := make([]domain.ContainerInfo, 0, len(s.aliveContainers))
+	for _, id := range s.aliveContainers {
+		result = append(result, domain.ContainerInfo{ID: id, Status: "running"})
+	}
+	return result, nil
 }
 
 func (s *stubDiscoveryRuntime) PullImage(ctx context.Context, imageTag string) error {
@@ -434,4 +443,72 @@ func (s *stubSysProviderWithError) GetUsage() (domain.ResourcesUsage, error) {
 		return domain.ResourcesUsage{}, s.usageErr
 	}
 	return domain.ResourcesUsage{CPU: 50.0}, nil
+}
+
+func TestDiscoveryService_GetAllInstances_MarksExitedContainerCrashed(t *testing.T) {
+	ctx := context.Background()
+	storage := memory.NewStorage()
+
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 1, ContainerID: "alive", Status: domain.InstanceStatusRunning})
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 2, ContainerID: "killed", Status: domain.InstanceStatusRunning})
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 3, ContainerID: "stopping", Status: domain.InstanceStatusStopping})
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 4, ContainerID: "stopped", Status: domain.InstanceStatusStopped})
+
+	rt := &stubDiscoveryRuntime{aliveContainers: []string{"alive"}}
+	svc := NewDiscoveryService(storage, rt, &config.Config{})
+
+	instances, err := svc.GetAllInstances(ctx)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	want := map[int64]domain.InstanceStatus{
+		1: domain.InstanceStatusRunning,
+		2: domain.InstanceStatusCrashed,
+		3: domain.InstanceStatusStopping,
+		4: domain.InstanceStatusStopped,
+	}
+	for _, inst := range instances {
+		if inst.Status != want[inst.ID] {
+			t.Errorf("instance %d: expected status %v, got %v", inst.ID, want[inst.ID], inst.Status)
+		}
+	}
+}
+
+func TestDiscoveryService_GetAllInstances_RuntimeErrorKeepsStatuses(t *testing.T) {
+	ctx := context.Background()
+	storage := memory.NewStorage()
+
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 1, ContainerID: "c1", Status: domain.InstanceStatusRunning})
+
+	rt := &stubDiscoveryRuntime{listErr: errors.New("docker unavailable")}
+	svc := NewDiscoveryService(storage, rt, &config.Config{})
+
+	instances, err := svc.GetAllInstances(ctx)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(instances) != 1 || instances[0].Status != domain.InstanceStatusRunning {
+		t.Errorf("expected instance to stay running when Docker is unavailable, got %+v", instances)
+	}
+}
+
+func TestDiscoveryService_Heartbeat_ExcludesExitedContainers(t *testing.T) {
+	ctx := context.Background()
+	storage := memory.NewStorage()
+
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 1, ContainerID: "alive", Status: domain.InstanceStatusRunning})
+	_ = storage.RecordInstance(ctx, domain.Instance{ID: 2, ContainerID: "killed", Status: domain.InstanceStatusRunning})
+
+	rt := &stubDiscoveryRuntime{aliveContainers: []string{"alive"}}
+	svc := NewDiscoveryService(storage, rt, &config.Config{})
+	svc.sysProvider = &stubSysProvider{}
+
+	result, err := svc.Heartbeat(ctx)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if result.ActiveInstanceCount != 1 {
+		t.Errorf("expected 1 active instance, got %d", result.ActiveInstanceCount)
+	}
 }
