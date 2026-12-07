@@ -68,3 +68,6 @@ deployments/scripts/seed_demo_moderation.py
 # Секреты продуктивного стека
 deployments/.env.prod
 deployments/.env.prod-test
+
+# Lock-файлы LibreOffice / OnlyOffice
+.~lock.*#
