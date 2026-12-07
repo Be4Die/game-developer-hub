@@ -220,10 +220,10 @@ body.push(centered('Список литературы', { bold: true, before: 20
 const refs = [
   'Burns B., Grant B., Oppenheimer D., Brewer E., Wilkes J. Borg, Omega, and Kubernetes // Communications of the ACM. — 2016. — Vol. 59, No. 5. — P. 50–57.',
   'Лукша М. Kubernetes в действии. — М.: ДМК Пресс, 2019. — 672 с.',
-  'Horizontal Pod Autoscaling [Электронный ресурс] // Kubernetes Documentation. — URL: https://kubernetes.io/docs/concepts/workloads/autoscaling/ (дата обращения: 08.11.2026).',
+  'Horizontal Pod Autoscaling [Электронный ресурс] // Kubernetes Documentation. — URL: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/ (дата обращения: 08.11.2026).',
   'Agones Documentation [Электронный ресурс]. — URL: https://agones.dev/site/docs/ (дата обращения: 11.11.2026).',
   'ISO/IEC 19510:2013. Information technology — Object Management Group Business Process Model and Notation. — Geneva: ISO, 2013. — 532 p.',
-  'Эванс Э. Предметно-ориентированное проектирование (DDD): структуризация сложных программных систем. — М.: Вильямс, 2010. — 448 с.',
+  'Эванс Э. Предметно-ориентированное проектирование (DDD): структуризация сложных программных систем. — М.: Вильямс, 2011. — 448 с.',
   'Ньюмен С. Создание микросервисов. — 2-е изд. — СПб.: Питер, 2023. — 624 с.',
   'Brown S. The C4 model for visualising software architecture [Электронный ресурс]. — URL: https://c4model.com/ (дата обращения: 11.11.2026).',
   'gRPC Documentation [Электронный ресурс]. — URL: https://grpc.io/docs/ (дата обращения: 08.11.2026).',
