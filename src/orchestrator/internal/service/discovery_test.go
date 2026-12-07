@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -582,5 +583,78 @@ func TestDiscoveryService_DiscoverServers_StoppedInstancesDoNotBlockAutoStart(t 
 
 	if !started.Load() {
 		t.Error("expected auto-start to be triggered when active count is 0, even if stopped instances exist")
+	}
+}
+
+// Пока узел поднимает контейнер, записи об экземпляре нет. Повторные запросы
+// обнаружения в это время не должны порождать новые запуски.
+func TestDiscoveryService_DiscoverServers_ColdStartLaunchesOnce(t *testing.T) {
+	instanceRepo := &discMockInstanceRepo{
+		listByGameFn: func(ctx context.Context, gameID int64, status *domain.InstanceStatus) ([]*domain.Instance, error) {
+			return []*domain.Instance{}, nil
+		},
+	}
+
+	release := make(chan struct{})
+	var startCalls atomic.Int32
+	instanceSvc := &discMockInstanceStarter{
+		startInstanceFn: func(ctx context.Context, params StartInstanceParams) (*domain.Instance, error) {
+			startCalls.Add(1)
+			if params.MaxInstances != 5 {
+				t.Errorf("expected policy limit 5 to be passed, got %d", params.MaxInstances)
+			}
+			<-release // узел ещё запускает контейнер
+			return &domain.Instance{ID: 99}, nil
+		},
+	}
+
+	policyRepo := &discMockGamePolicyRepo{
+		getFn: func(ctx context.Context, gameID int64) (*domain.GamePolicy, error) {
+			return &domain.GamePolicy{
+				GameID:              gameID,
+				OwnerID:             "test-user",
+				Mode:                domain.OrchestrationModeKeepAlive,
+				DefaultBuildVersion: "latest",
+				MaxInstancesPerGame: 5,
+				ScaleBehavior:       domain.ScaleBehaviorSpawn,
+			}, nil
+		},
+	}
+
+	buildRepo := &discMockBuildStorage{
+		listByGameFn: func(ctx context.Context, gameID int64, limit int) ([]*domain.ServerBuild, error) {
+			return []*domain.ServerBuild{{Version: "v1.0.0"}}, nil
+		},
+	}
+
+	svc := newTestDiscoveryService(instanceRepo, &discMockInstanceState{}, &discMockNodeRepo{}, buildRepo, policyRepo, instanceSvc)
+
+	var wg sync.WaitGroup
+	for i := 0; i < 20; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			result, err := svc.DiscoverServers(context.Background(), 42, "")
+			if err != nil {
+				t.Errorf("unexpected error: %v", err)
+				return
+			}
+			if result.Status != domain.DiscoveryStatusStarting {
+				t.Errorf("expected status STARTING, got %v", result.Status)
+			}
+		}()
+	}
+	wg.Wait()
+	time.Sleep(50 * time.Millisecond)
+
+	if got := startCalls.Load(); got != 1 {
+		t.Errorf("expected exactly 1 start during cold start, got %d", got)
+	}
+
+	// После завершения запуска следующий автозапуск снова разрешён.
+	close(release)
+	time.Sleep(50 * time.Millisecond)
+	if svc.autoStarts.get(42) != 0 {
+		t.Error("expected pending auto-start to be released after completion")
 	}
 }

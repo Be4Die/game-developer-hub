@@ -33,6 +33,9 @@ type HeartbeatService struct {
 	checkInterval     time.Duration
 	inactivityTimeout time.Duration
 	log               *slog.Logger
+	// pending учитывает запуски, начатые циклом, но ещё не дошедшие до записи
+	// в БД, чтобы следующий проход не запускал те же экземпляры повторно.
+	pending pendingStarts
 }
 
 // NewHeartbeatService создаёт сервис мониторинга нод.
@@ -358,6 +361,8 @@ func (s *HeartbeatService) maybeAutoRestart(ctx context.Context, inst *domain.In
 		slog.Int64("game_id", inst.GameID),
 		slog.String("error", err.Error()),
 	)
+	s.pending.add(inst.GameID, 1)
+	defer s.pending.add(inst.GameID, -1)
 	s.autoStartInstance(ctx, inst.GameID, policy)
 }
 
@@ -389,7 +394,9 @@ func (s *HeartbeatService) EnforcePolicies(ctx context.Context) {
 			continue
 		}
 
-		totalCount := len(allInstances)
+		// Запуски, начатые прошлыми проходами и ещё не записанные в БД,
+		// считаются как существующие экземпляры.
+		totalCount := len(allInstances) + s.pending.get(policy.GameID)
 		if totalCount >= int(policy.TargetInstances) {
 			// Достаточно инстансов (включая остановленные вручную).
 			continue
@@ -412,9 +419,19 @@ func (s *HeartbeatService) EnforcePolicies(ctx context.Context) {
 			slog.Int("needed", needed),
 		)
 		for i := 0; i < needed; i++ {
-			go s.autoStartInstance(context.WithoutCancel(ctx), policy.GameID, policy)
+			s.startInBackground(ctx, policy)
 		}
 	}
+}
+
+// startInBackground запускает инстанс в фоне и учитывает его как незавершённый
+// до окончания запуска.
+func (s *HeartbeatService) startInBackground(ctx context.Context, policy *domain.GamePolicy) {
+	s.pending.add(policy.GameID, 1)
+	go func() {
+		defer s.pending.add(policy.GameID, -1)
+		s.autoStartInstance(context.WithoutCancel(ctx), policy.GameID, policy)
+	}()
 }
 
 // autoStartInstance запускает инстанс для игры на основе политики.
@@ -449,6 +466,7 @@ func (s *HeartbeatService) autoStartInstance(ctx context.Context, gameID int64, 
 		OwnerID:        policy.OwnerID,
 		BuildVersion:   buildVersion,
 		NodePreference: policy.NodePreference,
+		MaxInstances:   policy.MaxInstancesPerGame,
 	}
 	if policy.MaxPlayersPerInstance > 0 {
 		mp := uint32(policy.MaxPlayersPerInstance)
@@ -546,6 +564,11 @@ func (s *HeartbeatService) enforceScaleUp(ctx context.Context) {
 			continue
 		}
 
+		// Предыдущее масштабирование ещё не завершилось — ждём его.
+		if s.pending.get(policy.GameID) > 0 {
+			continue
+		}
+
 		// Считаем текущее количество активных инстансов для лимита.
 		count, err := s.instanceRepo.CountByGame(ctx, policy.GameID)
 		if err == nil && int64(count) >= int64(policy.MaxInstancesPerGame) {
@@ -587,7 +610,7 @@ func (s *HeartbeatService) enforceScaleUp(ctx context.Context) {
 					slog.Int64("instance_id", inst.ID),
 					slog.Int64("game_id", policy.GameID),
 				)
-				go s.autoStartInstance(context.WithoutCancel(ctx), policy.GameID, policy)
+				s.startInBackground(ctx, policy)
 				break // Одно масштабирование за цикл.
 			}
 		}

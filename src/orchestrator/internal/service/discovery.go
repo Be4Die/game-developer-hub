@@ -28,6 +28,10 @@ type DiscoveryService struct {
 	queueSvc      queueProcessor
 	proxyHost     string
 	proxyPort     uint32
+	// autoStarts отмечает игры, для которых автозапуск уже идёт: пока узел
+	// поднимает контейнер, записи об экземпляре ещё нет, и без этой отметки
+	// каждый запрос обнаружения запускал бы ещё один экземпляр.
+	autoStarts pendingStarts
 }
 
 // NewDiscoveryService создаёт сервис обнаружения серверов.
@@ -178,8 +182,13 @@ func (s *DiscoveryService) DiscoverServers(ctx context.Context, gameID int64, pl
 		}, nil
 	}
 
-	// 9. Запускаем асинхронно.
-	go s.autoStartInstance(context.WithoutCancel(ctx), gameID, policy)
+	// 9. Запускаем асинхронно, если автозапуск для этой игры ещё не идёт.
+	if s.autoStarts.tryAcquire(gameID) {
+		go func() {
+			defer s.autoStarts.add(gameID, -1)
+			s.autoStartInstance(context.WithoutCancel(ctx), gameID, policy)
+		}()
+	}
 
 	return &domain.DiscoveryResult{
 		Status:  domain.DiscoveryStatusStarting,
@@ -238,6 +247,7 @@ func (s *DiscoveryService) autoStartInstance(ctx context.Context, gameID int64, 
 		OwnerID:        policy.OwnerID,
 		BuildVersion:   buildVersion,
 		NodePreference: policy.NodePreference,
+		MaxInstances:   policy.MaxInstancesPerGame,
 	}
 	if policy.MaxPlayersPerInstance > 0 {
 		mp := uint32(policy.MaxPlayersPerInstance)

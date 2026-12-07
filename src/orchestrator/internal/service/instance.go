@@ -24,6 +24,7 @@ type InstanceService struct {
 	limits        config.LimitsConfig
 	serviceRepo   domain.ManagedServiceRepo
 	platformRepo  domain.PlatformAccessRepo
+	startLocks    gameLocks
 }
 
 // NewInstanceService создаёт сервис управления инстансами.
@@ -72,21 +73,35 @@ type StartInstanceParams struct {
 	DeveloperPayload map[string]string
 	MaxPlayers       *uint32
 	NodePreference   string // "auto" или "node-<id>"
+	// MaxInstances — предел экземпляров из политики игры; 0 — действует только
+	// глобальный предел из конфигурации.
+	MaxInstances int32
 }
 
 // StartInstance запускает новый экземпляр игрового сервера на доступной ноде.
 // Проверяет лимит инстансов на игру, выбирает ноду с наименьшей загрузкой,
 // запускает контейнер через gRPC и регистрирует метаданные.
+// Запуски одной игры выполняются по очереди: проверка лимита и создание записи
+// атомарны относительно друг друга, поэтому параллельные запросы не превышают лимит.
 // При ошибке сохраняет целостность: откатывает запуск на ноде, если не удалось сохранить в PG.
 // Возвращает ErrNoAvailableNode при отсутствии свободных нод, ErrNotFound при отсутствии билда.
 func (s *InstanceService) StartInstance(ctx context.Context, params StartInstanceParams) (*domain.Instance, error) {
-	// Шаг 1: проверка лимита инстансов на игру.
+	// Шаг 1: проверка лимита инстансов на игру под блокировкой запуска этой игры.
+	// Запись об инстансе создаётся только после ответа ноды, поэтому блокировка
+	// держится до конца запуска.
+	unlock := s.startLocks.lock(params.GameID)
+	defer unlock()
+
+	limit := s.limits.MaxInstancesPerGame
+	if params.MaxInstances > 0 && int(params.MaxInstances) < limit {
+		limit = int(params.MaxInstances)
+	}
 	count, err := s.instanceRepo.CountByGame(ctx, params.GameID)
 	if err != nil {
 		return nil, fmt.Errorf("InstanceService.StartInstance: count instances: %w", err)
 	}
-	if count >= s.limits.MaxInstancesPerGame {
-		return nil, fmt.Errorf("InstanceService.StartInstance: max instances limit reached (%d)", s.limits.MaxInstancesPerGame)
+	if count >= limit {
+		return nil, fmt.Errorf("InstanceService.StartInstance: max instances limit reached (%d)", limit)
 	}
 
 	// Шаг 2: загрузка билда.

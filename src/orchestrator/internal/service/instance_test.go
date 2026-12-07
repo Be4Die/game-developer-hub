@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"io"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -1307,3 +1309,82 @@ func TestInstanceService_StartInstance_InjectsDatabaseEnv(t *testing.T) {
 }
 
 func (m *instMockNodeClient) ToggleServiceAutoBackup(ctx context.Context, address, apiKey, serviceName string, enabled bool) error { return nil }
+
+// Параллельные запуски одной игры не должны превышать предел из политики:
+// запись об экземпляре появляется только после ответа узла, поэтому без
+// блокировки все запросы видели бы прежнее число экземпляров.
+func TestInstanceService_StartInstance_ConcurrentRespectsLimit(t *testing.T) {
+	const policyLimit = 3
+
+	var mu sync.Mutex
+	created := 0
+	var nextID atomic.Int64
+
+	instanceRepo := &instMockInstanceRepo{
+		countByGameFn: func(ctx context.Context, gameID int64) (int, error) {
+			mu.Lock()
+			defer mu.Unlock()
+			return created, nil
+		},
+		getNextIDFn: func(ctx context.Context) (int64, error) {
+			return nextID.Add(1), nil
+		},
+		createFn: func(ctx context.Context, instance *domain.Instance) error {
+			mu.Lock()
+			defer mu.Unlock()
+			created++
+			return nil
+		},
+	}
+	buildRepo := &instMockBuildStorage{
+		getByVersionFn: func(ctx context.Context, gameID int64, version string) (*domain.ServerBuild, error) {
+			return &domain.ServerBuild{ID: 1, GameID: gameID, Version: version, InternalPort: 7777, MaxPlayers: 10}, nil
+		},
+	}
+	nodeRepo := &instMockNodeRepo{
+		listFn: func(ctx context.Context, status *domain.NodeStatus) ([]*domain.Node, error) {
+			return []*domain.Node{{ID: 10, Address: "node1:44044", Status: domain.NodeStatusOnline}}, nil
+		},
+	}
+	nodeState := &instMockNodeStateStore{
+		getActiveInstanceCountFn: func(ctx context.Context, nodeID int64) (uint32, error) { return 0, nil },
+		setActiveInstanceCountFn: func(ctx context.Context, nodeID int64, count uint32) error { return nil },
+	}
+	nodeClient := &instMockNodeClient{
+		startInstanceFn: func(ctx context.Context, address, apiKey string, req domain.StartInstanceRequest) (*domain.StartInstanceResult, error) {
+			time.Sleep(10 * time.Millisecond) // узел поднимает контейнер
+			return &domain.StartInstanceResult{InstanceID: req.InstanceID, HostPort: 8000}, nil
+		},
+	}
+	instanceState := &instMockInstanceState{
+		setStatusFn: func(ctx context.Context, instanceID int64, status domain.InstanceStatus) error { return nil },
+	}
+
+	svc := NewInstanceService(instanceRepo, instanceState, buildRepo, nodeRepo, nodeState, nodeClient,
+		config.LimitsConfig{MaxInstancesPerGame: 50})
+
+	var wg sync.WaitGroup
+	var succeeded atomic.Int32
+	for i := 0; i < 20; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, err := svc.StartInstance(context.Background(), StartInstanceParams{
+				GameID:       1,
+				BuildVersion: "v1",
+				MaxInstances: policyLimit,
+			})
+			if err == nil {
+				succeeded.Add(1)
+			}
+		}()
+	}
+	wg.Wait()
+
+	if created != policyLimit {
+		t.Errorf("expected %d instances created, got %d", policyLimit, created)
+	}
+	if succeeded.Load() != policyLimit {
+		t.Errorf("expected %d successful starts, got %d", policyLimit, succeeded.Load())
+	}
+}
