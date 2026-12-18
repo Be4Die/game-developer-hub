@@ -1,5 +1,6 @@
 export default {
   common: {
+    type: 'Тип',
     back: 'Назад',
     save: 'Сохранить',
     saving: 'Сохранение...',
@@ -63,6 +64,9 @@ export default {
     switchLanguage: 'Выбрать язык',
   },
   auth: {
+    passwordWeak: 'Слабый пароль',
+    passwordMedium: 'Средний пароль',
+    passwordStrong: 'Надёжный пароль',
     loginTitle: 'Вход в Welwise',
     registerTitle: 'Регистрация разработчика',
     resetPasswordTitle: 'Восстановление доступа',
@@ -226,6 +230,10 @@ export default {
     },
   },
   projectDraft: {
+    seoDescriptionRu: 'Краткое SEO-описание (RU)',
+    seoDescriptionEn: 'Краткое SEO-описание (EN)',
+    aboutGameRu: 'Полное описание игры (RU)',
+    aboutGameEn: 'Полное описание игры (EN)',
     title: 'Редактирование черновика',
     statusInfo: 'Текущий статус: {status}',
     sendToModeration: 'Отправить на модерацию',
@@ -415,6 +423,8 @@ export default {
     secondsShort: 'сек',
   },
   servers: {
+    underReviewNotice:
+      'Проект находится на проверке у модератора. Серверное окружение используется для тестирования игры модератором.',
     overviewTitle: 'Оркестрация игровых серверов',
     overviewSubtitle: 'Мониторинг запущенных экземпляров, сборок и серверных мощностей',
     buildsTitle: 'Серверные билды',

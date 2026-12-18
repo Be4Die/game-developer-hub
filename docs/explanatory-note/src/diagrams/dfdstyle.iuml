@@ -1,0 +1,19 @@
+skinparam dpi 220
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+skinparam defaultTextAlignment center
+skinparam roundCorner 0
+skinparam rectangle<<proc>> {
+  RoundCorner 28
+}
+skinparam rectangle<<ext>> {
+  BorderThickness 2
+}
+skinparam rectangle<<store>> {
+  RoundCorner 0
+}
+hide stereotype
+skinparam nodesep 50
+skinparam ranksep 60

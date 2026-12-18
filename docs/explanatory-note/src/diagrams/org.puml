@@ -1,0 +1,33 @@
+@startuml org
+skinparam dpi 220
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+skinparam roundCorner 0
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 40
+rectangle "Основатель\n(индивидуальный предприниматель)" as A
+rectangle "Соучредитель,\nведущий менеджер" as B
+rectangle "Технический отдел" as C
+rectangle "Отдел модерации" as D
+rectangle "Отдел\nразработки игр" as E
+rectangle "Разработчик\nсерверной части" as C1
+rectangle "Разработчик\nклиентской части" as C2
+rectangle "Инженер\nпо эксплуатации" as C3
+rectangle "Специалисты\nпо модерации" as D1
+rectangle "Разработчик\nна Unity" as E1
+rectangle "Художники" as E2
+A -down-> B
+B -down-> C
+B -down-> D
+B -down-> E
+C -down-> C1
+C -down-> C2
+C -down-> C3
+D -down-> D1
+E -down-> E1
+E -down-> E2
+@enduml

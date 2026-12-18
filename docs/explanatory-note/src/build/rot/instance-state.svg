@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="465" height="1340" viewBox="0 0 465 1340"><g transform="translate(0 1340) rotate(-90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 465" x="0" y="0" width="1340" height="465">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="1340" height="465" fill="#FFFFFF"/>
+  <circle cx="44" cy="175" r="13" fill="#000000"/>
+  <rect x="155" y="140" width="175" height="70" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="242.5" y="182.1" font-family="Times New Roman" font-size="21" font-weight="bold" text-anchor="middle" fill="#000000">Запускается</text>
+  <rect x="455" y="140" width="165" height="70" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="537.5" y="182.1" font-family="Times New Roman" font-size="21" font-weight="bold" text-anchor="middle" fill="#000000">Работает</text>
+  <rect x="735" y="140" width="210" height="70" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="840.0" y="182.1" font-family="Times New Roman" font-size="21" font-weight="bold" text-anchor="middle" fill="#000000">Останавливается</text>
+  <rect x="1045" y="140" width="165" height="70" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="1127.5" y="182.1" font-family="Times New Roman" font-size="21" font-weight="bold" text-anchor="middle" fill="#000000">Остановлен</text>
+  <circle cx="1300" cy="175" r="15" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <circle cx="1300" cy="175" r="10" fill="#000000"/>
+  <rect x="605" y="345" width="165" height="70" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="687.5" y="387.1" font-family="Times New Roman" font-size="21" font-weight="bold" text-anchor="middle" fill="#000000">Сбой</text>
+  <path d="M 57.0,175.0 L 155.0,175.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="105.0" y="165.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">запуск</text>
+  <path d="M 330.0,175.0 L 455.0,175.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="392.0" y="147.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">контейнер</text>
+  <text x="392.0" y="167.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">запущен</text>
+  <path d="M 620.0,175.0 L 735.0,175.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="677.0" y="165.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">остановить</text>
+  <path d="M 945.0,175.0 L 1045.0,175.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="995.0" y="165.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">остановлен</text>
+  <path d="M 1210.0,175.0 L 1285.0,175.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="1247.0" y="165.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">удалить</text>
+  <path d="M 485.0,140.0 L 485.0,96.0 L 535.0,96.0 L 535.0,140.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="475.0" y="85.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">перезапустить</text>
+  <path d="M 1127.0,140.0 L 1127.0,74.0 L 585.0,74.0 L 585.0,140.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="855.0" y="63.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">возобновить</text>
+  <path d="M 555.0,140.0 L 555.0,28.0 L 1300.0,28.0 L 1300.0,160.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="930.0" y="21.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">удалить</text>
+  <path d="M 242.0,210.0 L 242.0,380.0 L 605.0,380.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="420.0" y="370.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">ошибка запуска</text>
+  <path d="M 565.0,210.0 L 565.0,295.0 L 635.0,295.0 L 635.0,345.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="612.0" y="255.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">сбой / узел</text>
+  <text x="612.0" y="275.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">недоступен</text>
+  <path d="M 605.0,355.0 L 495.0,355.0 L 495.0,210.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="485.0" y="285.8" font-family="Times New Roman" font-size="17" text-anchor="end" fill="#000000">автоматический</text>
+  <text x="485.0" y="305.8" font-family="Times New Roman" font-size="17" text-anchor="end" fill="#000000">перезапуск</text>
+  <path d="M 840.0,210.0 L 840.0,295.0 L 735.0,295.0 L 735.0,345.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="850.0" y="250.8" font-family="Times New Roman" font-size="17" text-anchor="start" fill="#000000">ошибка</text>
+  <text x="850.0" y="270.8" font-family="Times New Roman" font-size="17" text-anchor="start" fill="#000000">остановки</text>
+  <path d="M 770.0,365.0 L 1127.0,365.0 L 1127.0,210.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="955.0" y="355.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">остановить</text>
+  <path d="M 770.0,398.0 L 1300.0,398.0 L 1300.0,190.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="1050.0" y="425.8" font-family="Times New Roman" font-size="17" text-anchor="middle" fill="#000000">удалить</text>
+</svg>
+</g></svg>

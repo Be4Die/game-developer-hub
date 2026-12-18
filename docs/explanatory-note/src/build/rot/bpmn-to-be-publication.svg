@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="677" height="1380" viewBox="0 0 677 1380"><g transform="translate(0 1380) rotate(-90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 677" x="0" y="0" width="1380" height="677">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="1380" height="677" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1348" height="645" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <rect x="16" y="16" width="36" height="645" fill="#F2F2F2" stroke="#000000" stroke-width="1.6"/>
+  <text x="34.0" y="338.5" font-family="Times New Roman" font-size="18" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 34.0 338.5)" fill="#000000">Публикация и обновление веб-игры — «как должно быть»</text>
+  <rect x="52" y="16" width="1312" height="230" fill="none" stroke="#000000" stroke-width="1.4"/>
+  <rect x="52" y="16" width="46" height="230" fill="#FAFAFA" stroke="#000000" stroke-width="1.4"/>
+  <text x="66.5" y="131.0" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 66.5 131.0)" fill="#000000">Разработчик</text>
+  <text x="83.5" y="131.0" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 83.5 131.0)" fill="#000000">игры</text>
+  <rect x="52" y="246" width="1312" height="220" fill="none" stroke="#000000" stroke-width="1.4"/>
+  <rect x="52" y="246" width="46" height="220" fill="#FAFAFA" stroke="#000000" stroke-width="1.4"/>
+  <text x="66.5" y="356.0" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 66.5 356.0)" fill="#000000">Разрабатываемая</text>
+  <text x="83.5" y="356.0" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 83.5 356.0)" fill="#000000">система</text>
+  <rect x="52" y="466" width="1312" height="195" fill="none" stroke="#000000" stroke-width="1.4"/>
+  <rect x="52" y="466" width="46" height="195" fill="#FAFAFA" stroke="#000000" stroke-width="1.4"/>
+  <text x="75.0" y="563.5" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 75.0 563.5)" fill="#000000">Модератор</text>
+  <circle cx="150.0" cy="135.6" r="19" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="150.0" y="172.1" font-family="Times New Roman" font-size="14" text-anchor="middle" fill="#000000">Новая игра /</text>
+  <text x="150.0" y="188.6" font-family="Times New Roman" font-size="14" text-anchor="middle" fill="#000000">обновление</text>
+  <rect x="230.0" y="98.6" width="170" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="244.0" cy="108.60000000000002" r="3.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <path d="M 238.0,118.60000000000002 C 238.0,113.60000000000002 250.0,113.60000000000002 250.0,118.60000000000002" fill="none" stroke="#000" stroke-width="1.3"/>
+  <text x="315.0" y="135.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Заполнить карточку,</text>
+  <text x="315.0" y="153.6" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">загрузить сборку</text>
+  <rect x="467.5" y="98.6" width="175" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="481.5" cy="108.60000000000002" r="3.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <path d="M 475.5,118.60000000000002 C 475.5,113.60000000000002 487.5,113.60000000000002 487.5,118.60000000000002" fill="none" stroke="#000" stroke-width="1.3"/>
+  <text x="555.0" y="135.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Проверить в песочнице,</text>
+  <text x="555.0" y="153.6" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">подать заявку</text>
+  <rect x="870.0" y="98.6" width="170" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="884.0" cy="108.60000000000002" r="3.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <path d="M 878.0,118.60000000000002 C 878.0,113.60000000000002 890.0,113.60000000000002 890.0,118.60000000000002" fill="none" stroke="#000" stroke-width="1.3"/>
+  <text x="955.0" y="135.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Исправить замечания</text>
+  <text x="955.0" y="153.6" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">в чате проекта</text>
+  <rect x="1067.5" y="98.6" width="165" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="1081.5" cy="108.60000000000002" r="3.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <path d="M 1075.5,118.60000000000002 C 1075.5,113.60000000000002 1087.5,113.60000000000002 1087.5,118.60000000000002" fill="none" stroke="#000" stroke-width="1.3"/>
+  <text x="1150.0" y="135.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Смотреть аналитику</text>
+  <text x="1150.0" y="153.6" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">и выгружать отчёт</text>
+  <circle cx="1310.0" cy="135.6" r="19" fill="#FFFFFF" stroke="#000000" stroke-width="3.2"/>
+  <text x="1310.0" y="172.1" font-family="Times New Roman" font-size="14" text-anchor="middle" fill="#000000">Игра</text>
+  <text x="1310.0" y="188.6" font-family="Times New Roman" font-size="14" text-anchor="middle" fill="#000000">опубликована</text>
+  <rect x="230.0" y="319.0" width="170" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="244.0" cy="332.0" r="4.5" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="2.4,1.6"/>
+  <circle cx="244.0" cy="332.0" r="1.8" fill="none" stroke="#000" stroke-width="1.2"/>
+  <text x="315.0" y="356.2" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Распаковать сборку</text>
+  <text x="315.0" y="373.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">в песочнице</text>
+  <rect x="467.5" y="319.0" width="175" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="481.5" cy="332.0" r="4.5" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="2.4,1.6"/>
+  <circle cx="481.5" cy="332.0" r="1.8" fill="none" stroke="#000" stroke-width="1.2"/>
+  <text x="555.0" y="356.2" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Зафиксировать</text>
+  <text x="555.0" y="373.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">аудит-снимок, очередь</text>
+  <rect x="1062.5" y="319.0" width="175" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="1076.5" cy="332.0" r="4.5" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="2.4,1.6"/>
+  <circle cx="1076.5" cy="332.0" r="1.8" fill="none" stroke="#000" stroke-width="1.2"/>
+  <text x="1150.0" y="356.2" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Опубликовать версию</text>
+  <text x="1150.0" y="373.9" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">в рабочем каталоге</text>
+  <rect x="662.5" y="526.5" width="185" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="676.5" cy="536.5" r="3.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <path d="M 670.5,546.5 C 670.5,541.5 682.5,541.5 682.5,546.5" fill="none" stroke="#000" stroke-width="1.3"/>
+  <text x="755.0" y="563.8" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Взять заявку из очереди,</text>
+  <text x="755.0" y="581.5" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">проверить по снимку</text>
+  <polygon points="955,539.5 979,563.5 955,587.5 931,563.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="955.0" y="572.7" font-family="Times New Roman" font-size="24" font-weight="bold" text-anchor="middle" fill="#000000">×</text>
+  <text x="955.0" y="606.3" font-family="Times New Roman" font-size="14" text-anchor="middle" fill="#000000">Одобрено?</text>
+  <path d="M 169.0,135.6 L 230.0,135.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 315.0,172.6 L 315.0,319.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 400.0,356.0 L 435.0,356.0 L 435.0,135.6 L 467.5,135.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 555.0,172.6 L 555.0,319.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 555.0,393.0 L 555.0,563.5 L 662.5,563.5" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 847.5,563.5 L 931.0,563.5" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 955.0,539.5 L 955.0,172.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="933.0" y="502.8" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Нет</text>
+  <path d="M 955.0,98.6 L 955.0,40.0 L 315.0,40.0 L 315.0,98.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 979.0,563.5 L 1150.0,563.5 L 1150.0,393.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="1040.0" y="556.3" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">Да</text>
+  <path d="M 1150.0,319.0 L 1150.0,172.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 1232.5,135.6 L 1291.0,135.6" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 315.0,393.0 L 315.0,429.0 L 335.0,429.0" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 347,412 L 335,412 L 335,446 L 347,446" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="343.0" y="433.8" font-family="Times New Roman" font-size="14" font-style="italic" text-anchor="start" fill="#000000">1–2 ч, без инженера</text>
+  <path d="M 755.0,600.5 L 755.0,629.0 L 770.0,629.0" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 782,612 L 770,612 L 770,646 L 782,646" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="778.0" y="633.8" font-family="Times New Roman" font-size="14" font-style="italic" text-anchor="start" fill="#000000">1–2 дня, сквозной чат</text>
+  <path d="M 1150.0,98.6 L 1150.0,47.0 L 1168.0,47.0" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 1180,30 L 1168,30 L 1168,64 L 1180,64" fill="none" stroke="#000" stroke-width="1.5"/>
+  <text x="1176.0" y="51.8" font-family="Times New Roman" font-size="14" font-style="italic" text-anchor="start" fill="#000000">По запросу (&lt; 1 мин)</text>
+</svg>
+</g></svg>

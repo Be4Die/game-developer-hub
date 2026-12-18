@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect x="20" y="5" width="185" height="287" fill="none" stroke="#000" stroke-width="0.5"/>
+<line x1="20" y1="277" x2="205" y2="277" stroke="#000" stroke-width="0.5"/>
+<line x1="27" y1="277" x2="27" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="37" y1="277" x2="37" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="60" y1="277" x2="60" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="75" y1="277" x2="75" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="85" y1="277" x2="85" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="195" y1="277" x2="195" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="20" y1="282" x2="85" y2="282" stroke="#000" stroke-width="0.25"/>
+<line x1="20" y1="287" x2="85" y2="287" stroke="#000" stroke-width="0.5"/>
+<line x1="195" y1="284" x2="205" y2="284" stroke="#000" stroke-width="0.25"/>
+<text x="23.5" y="290.7" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >Изм.</text>
+<text x="32" y="290.7" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >Лист</text>
+<text x="48.5" y="290.7" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >№ докум.</text>
+<text x="67.5" y="290.7" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >Подп.</text>
+<text x="80" y="290.7" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >Дата</text>
+<text x="200" y="281.8" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" >Лист</text>
+<text x="140" y="286.6" font-size="5" text-anchor="middle" font-family="Times New Roman" fill="#000" >ВКРБ 09.03.04.000.2027</text>
+<rect x="8" y="147" width="12" height="145" fill="none" stroke="#000" stroke-width="0.5"/>
+<line x1="13" y1="147" x2="13" y2="292" stroke="#000" stroke-width="0.5"/>
+<line x1="8" y1="267" x2="20" y2="267" stroke="#000" stroke-width="0.5"/>
+<text x="11.4" y="279.5" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" transform="rotate(-90 11.4 279.5)">Инв. № подл.</text>
+<line x1="8" y1="232" x2="20" y2="232" stroke="#000" stroke-width="0.5"/>
+<text x="11.4" y="249.5" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" transform="rotate(-90 11.4 249.5)">Подп. и дата</text>
+<line x1="8" y1="207" x2="20" y2="207" stroke="#000" stroke-width="0.5"/>
+<text x="11.4" y="219.5" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" transform="rotate(-90 11.4 219.5)">Взам. инв. №</text>
+<line x1="8" y1="182" x2="20" y2="182" stroke="#000" stroke-width="0.5"/>
+<text x="11.4" y="194.5" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" transform="rotate(-90 11.4 194.5)">Инв. № дубл.</text>
+<line x1="8" y1="147" x2="20" y2="147" stroke="#000" stroke-width="0.5"/>
+<text x="11.4" y="164.5" font-size="2.6" text-anchor="middle" font-family="Times New Roman" fill="#000" transform="rotate(-90 11.4 164.5)">Подп. и дата</text>
+</svg>

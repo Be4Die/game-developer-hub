@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="1380" viewBox="0 0 880 1380"><g transform="translate(0 1380) rotate(-90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 880" x="0" y="0" width="1380" height="880">
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="1380" height="880" fill="#FFFFFF"/>
+  <rect x="22" y="160" width="165" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="30.0" y="180.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">1</text>
+  <text x="104.5" y="211.1" font-family="Times New Roman" font-size="18" font-weight="bold" text-anchor="middle" fill="#000000">Разработчик</text>
+  <rect x="22" y="430" width="165" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="30.0" y="450.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">2</text>
+  <text x="104.5" y="481.1" font-family="Times New Roman" font-size="18" font-weight="bold" text-anchor="middle" fill="#000000">Модератор</text>
+  <rect x="1193" y="240" width="165" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="1201.0" y="260.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">3</text>
+  <text x="1275.5" y="280.4" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Вычислительный</text>
+  <text x="1275.5" y="301.1" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">узел</text>
+  <rect x="1193" y="620" width="165" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="1201.0" y="640.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">4</text>
+  <text x="1275.5" y="671.1" font-family="Times New Roman" font-size="18" font-weight="bold" text-anchor="middle" fill="#000000">Игрок</text>
+  <rect x="290" y="40" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="302.0" y="63.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="503.0" y="63.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">1</text>
+  <text x="402.5" y="98.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Аутентификация</text>
+  <text x="402.5" y="119.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">и доступ</text>
+  <rect x="290" y="240" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="302.0" y="263.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="503.0" y="263.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">2</text>
+  <text x="402.5" y="298.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Ведение проекта</text>
+  <text x="402.5" y="319.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">и черновика</text>
+  <rect x="290" y="460" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="302.0" y="483.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="503.0" y="483.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">3</text>
+  <text x="402.5" y="518.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Модерация</text>
+  <text x="402.5" y="539.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">заявок</text>
+  <rect x="860" y="40" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="872.0" y="63.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="1073.0" y="63.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">4</text>
+  <text x="972.5" y="98.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Публикация</text>
+  <text x="972.5" y="119.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">веб-игры</text>
+  <rect x="860" y="240" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="872.0" y="263.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="1073.0" y="263.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">5</text>
+  <text x="972.5" y="298.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Оркестрация</text>
+  <text x="972.5" y="319.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">серверов</text>
+  <rect x="860" y="600" width="225" height="115" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+  <text x="872.0" y="623.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="start" fill="#000000">0р.</text>
+  <text x="1073.0" y="623.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="end" fill="#000000">6</text>
+  <text x="972.5" y="658.9" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Выдача адреса</text>
+  <text x="972.5" y="679.6" font-family="Times New Roman" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">и очередь</text>
+  <path d="M 785,55 L 550,55 L 550,113 L 785,113" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="55" x2="586" y2="113" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="89.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">1</text>
+  <text x="596.0" y="79.9" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Пользователи</text>
+  <text x="596.0" y="98.2" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">и сеансы</text>
+  <path d="M 785,175 L 550,175 L 550,233 L 785,233" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="175" x2="586" y2="233" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="209.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">2</text>
+  <text x="596.0" y="199.9" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Проекты, черновики</text>
+  <text x="596.0" y="218.2" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">и версии</text>
+  <path d="M 785,315 L 550,315 L 550,373 L 785,373" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="315" x2="586" y2="373" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="349.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">5</text>
+  <text x="596.0" y="340.0" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Файлы и сборки</text>
+  <text x="596.0" y="358.3" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">(SeaweedFS)</text>
+  <path d="M 785,488 L 550,488 L 550,546 L 785,546" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="488" x2="586" y2="546" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="522.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">3</text>
+  <text x="596.0" y="513.0" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Заявки, переписка</text>
+  <text x="596.0" y="531.2" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">и аудит-снимки</text>
+  <path d="M 785,625 L 550,625 L 550,683 L 785,683" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="625" x2="586" y2="683" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="659.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">4</text>
+  <text x="596.0" y="650.0" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Узлы, экземпляры</text>
+  <text x="596.0" y="668.2" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">и политики</text>
+  <path d="M 785,755 L 550,755 L 550,813 L 785,813" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <line x1="586" y1="755" x2="586" y2="813" stroke="#000000" stroke-width="1.5"/>
+  <text x="568.0" y="789.1" font-family="Times New Roman" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">6</text>
+  <text x="596.0" y="780.0" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Очереди и статусы</text>
+  <text x="596.0" y="798.2" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">(Valkey)</text>
+  <path d="M 104.0,160.0 L 104.0,80.0 L 290.0,80.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="197.0" y="70.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Учётные данные</text>
+  <path d="M 290.0,115.0 L 140.0,115.0 L 140.0,160.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="218.0" y="139.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Токены</text>
+  <path d="M 187.0,206.0 L 242.0,206.0 L 242.0,290.0 L 290.0,290.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="234.0" y="282.0" font-family="Times New Roman" font-size="15" text-anchor="end" fill="#000000">Карточка,</text>
+  <text x="234.0" y="300.3" font-family="Times New Roman" font-size="15" text-anchor="end" fill="#000000">веб-сборка</text>
+  <path d="M 187.0,228.0 L 212.0,228.0 L 212.0,412.0 L 915.0,412.0 L 915.0,355.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="495.0" y="405.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Серверная сборка, политика</text>
+  <path d="M 187.0,462.0 L 290.0,462.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="238.0" y="453.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Решения</text>
+  <path d="M 290.0,495.0 L 187.0,495.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="238.0" y="519.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Заявки</text>
+  <path d="M 515.0,84.0 L 550.0,84.0" fill="none" stroke="#000000" stroke-width="1.6" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <path d="M 515.0,268.0 L 532.0,268.0 L 532.0,204.0 L 550.0,204.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <path d="M 515.0,315.0 L 532.0,315.0 L 532.0,344.0 L 550.0,344.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <path d="M 402.0,355.0 L 402.0,460.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="412.0" y="439.1" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Заявка</text>
+  <path d="M 515.0,517.0 L 550.0,517.0" fill="none" stroke="#000000" stroke-width="1.6" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <path d="M 515.0,480.0 L 532.0,480.0 L 532.0,134.0 L 860.0,134.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="670.0" y="127.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Одобренная версия</text>
+  <path d="M 460.0,575.0 L 460.0,592.0 L 890.0,592.0 L 890.0,355.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="670.0" y="585.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Квота платформы</text>
+  <path d="M 860.0,95.0 L 812.0,95.0 L 812.0,204.0 L 785.0,204.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <path d="M 860.0,115.0 L 824.0,115.0 L 824.0,344.0 L 785.0,344.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <path d="M 860.0,310.0 L 828.0,310.0 L 828.0,642.0 L 785.0,642.0" fill="none" stroke="#000000" stroke-width="1.6" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <path d="M 860.0,330.0 L 812.0,330.0 L 812.0,770.0 L 785.0,770.0" fill="none" stroke="#000000" stroke-width="1.6" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <path d="M 1085.0,268.0 L 1193.0,268.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="1139.0" y="259.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Команды</text>
+  <path d="M 1193.0,302.0 L 1085.0,302.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="1139.0" y="327.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Статусы</text>
+  <path d="M 1193.0,645.0 L 1085.0,645.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="1139.0" y="636.1" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Запрос</text>
+  <path d="M 1085.0,678.0 L 1193.0,678.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="1139.0" y="702.0" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">Адрес /</text>
+  <text x="1139.0" y="720.2" font-family="Times New Roman" font-size="15" text-anchor="middle" fill="#000000">очередь</text>
+  <path d="M 860.0,666.0 L 785.0,666.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <path d="M 860.0,695.0 L 842.0,695.0 L 842.0,795.0 L 785.0,795.0" fill="none" stroke="#000000" stroke-width="1.6" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <path d="M 972.0,600.0 L 972.0,355.0" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-end)"/>
+  <text x="982.0" y="481.0" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">Холодный</text>
+  <text x="982.0" y="499.3" font-family="Times New Roman" font-size="15" text-anchor="start" fill="#000000">запуск</text>
+</svg>
+</g></svg>

@@ -18,20 +18,32 @@ class Diagram:
         self.cells, self.n = [], 0
         self.title, self.boxes = title, boxes
         k = len(boxes)
-        if k == 1:
-            self.pos = [(380, 250)]
-            self.bw, self.bh = 480, 150
+        # Контекстная диаграмма вставляется в текст на всю ширину (~160 мм), поэтому она компактнее
+        # и набрана крупнее: при ширине ~1130 px кегль 22 px даёт в записке около 9 пт.
+        self.ctx = k == 1
+        if self.ctx:
+            self.fs = 24
+            self.pos = [(340, 165)]
+            self.bw, self.bh = 560, 290
+            self.right = self.pos[0][0] + self.bw + 340
+            self.bottom = self.pos[0][1] + self.bh + 300
         else:
+            self.fs = 12
             self.pos = [(X0 + i * DX, Y0 + i * DY) for i in range(k)]
             self.bw, self.bh = BW, BH
-        self.right = self.pos[-1][0] + self.bw + 270
-        self.bottom = self.pos[-1][1] + self.bh + 190
+            self.right = self.pos[-1][0] + self.bw + 270
+            self.bottom = self.pos[-1][1] + self.bh + 190
         self.sides = [{'l': [], 't': [], 'r': [], 'b': []} for _ in boxes]
         self.arrows, self.mechs = [], []
         for i, (name, num) in enumerate(zip(boxes, numbers)):
             x, y = self.pos[i]
-            self.v(name, BOX, x, y, self.bw, self.bh)
-            self.v(num, TXT.replace('labelBackgroundColor=#FFFFFF;', '') + 'align=right;', x + self.bw - 44, y + self.bh - 20, 40, 18)
+            box = BOX.replace('fontSize=13', 'fontSize=34') if self.ctx else BOX
+            self.v(name, box, x, y, self.bw, self.bh)
+            nfs = 24 if self.ctx else 12
+            self.v(num, self.txt(nfs).replace('labelBackgroundColor=#FFFFFF;', '') + 'align=right;', x + self.bw - 64, y + self.bh - nfs - 8, 60, nfs + 4)
+
+    def txt(self, fs=None):
+        return TXT.replace('fontSize=12', f'fontSize={fs or self.fs}')
 
     def v(self, value, style, x, y, w, h):
         self.n += 1
@@ -47,7 +59,7 @@ class Diagram:
                           f'<Array as="points">{mid}</Array></mxGeometry></mxCell>')
 
     def label(self, text, x, y, w=190, align='left', h=30):
-        self.v(text, TXT + f'align={align};', x, y - h / 2, w, h)
+        self.v(text, self.txt() + f'align={align};', x, y - h / 2, w, h)
 
     # ── описание стрелок ──
     def inp(self, box, text, src=None):
@@ -90,17 +102,26 @@ class Diagram:
         for idx, (kind, box, text, src) in enumerate(self.arrows):
             if kind == 'in' and src is None:
                 x, y = self.slot(box, 'l', idx)
-                self.line([(LEFT, y), (x, y)]); self.label(text, LEFT + 4, y - 13, 275, h=22)
+                self.line([(LEFT, y), (x, y)])
+                if self.ctx:
+                    self.v(text, self.txt().replace('labelBackgroundColor=#FFFFFF;', '') + 'align=left;verticalAlign=bottom;', LEFT + 2, y - 56, x - LEFT - 12, 54)
+                else:
+                    self.label(text, LEFT + 4, y - 13, 275, h=22)
             elif kind == 'ctl' and src is None:
                 x, y = self.slot(box, 't', idx)
                 self.line([(x, TOP), (x, y)])
-                if len(self.boxes) == 1:
-                    self.label(text, x + 6, TOP + 30, self.bw / (len(self.sides[box]['t']) + 1) - 12, h=40)
+                if self.ctx:
+                    gap = self.bw / (len(self.sides[box]['t']) + 1)
+                    self.v(text, self.txt() + 'align=left;verticalAlign=top;', x + 5, TOP + 2, gap - 8, 165)
                 else:
                     self.label(text, x + 6, TOP + 22 + 30 * self.sides[box]['t'].index(idx), 170, h=30)
             elif kind == 'out':
                 x, y = self.slot(box, 'r', idx)
-                self.line([(x, y), (self.right, y)]); self.label(text, self.right - 214, y - 13, 210, 'right', h=22)
+                self.line([(x, y), (self.right, y)])
+                if self.ctx:
+                    self.v(text, self.txt().replace('labelBackgroundColor=#FFFFFF;', '') + 'align=right;verticalAlign=bottom;', x + 10, y - 56, self.right - x - 12, 54)
+                else:
+                    self.label(text, self.right - 214, y - 13, 210, 'right', h=22)
             elif kind == 'in':  # выход src -> вход box
                 sx, sy = self.slot(src, 'r', idx)
                 tx, ty = self.slot(box, 'l', idx)
@@ -122,11 +143,16 @@ class Diagram:
             by = base + 24 * m
             tail = 150 + m * ((self.right - 300) / max(1, len(self.mechs) - 1)) if len(self.mechs) > 1 else self.pos[0][0] + self.bw / 2
             xs = [self.slot(b, 'b', ('m', m))[0] for b in boxes]
-            if len(self.boxes) == 1:
+            if self.ctx:
                 x, y = self.slot(0, 'b', ('m', m))
-                low = 46 if m % 2 else 0
-                self.line([(x, self.bottom - 86 + low), (x, y)])
-                self.label(text, x - 62, self.bottom - 68 + low, 124, 'center', h=34)
+                n = len(self.mechs)
+                # при большом числе механизмов подписи чередуются в два ряда
+                two = n >= 4
+                low = 145 if two and m % 2 else 0
+                w = (self.bw / (n + 1)) * (2 if two else 1) - 6
+                top = y + 52 + low
+                self.line([(x, top), (x, y)])
+                self.v(text, self.txt() + 'align=center;verticalAlign=top;', x - w / 2, top + 2, w, 130)
                 continue
             lo, hi = min(xs + [tail]), max(xs + [tail])
             self.line([(tail, self.bottom - 30), (tail, by)], arrow=False)
@@ -135,7 +161,8 @@ class Diagram:
                 x, y = self.slot(b, 'b', ('m', m))
                 self.line([(x, by), (x, y)])
             self.label(text, tail - 95, self.bottom - 14, 190, 'center', h=30)
-        self.v(self.title, TXT + 'align=center;fontStyle=1;fontSize=13;', LEFT, self.bottom + 14, self.right - LEFT, 22)
+        if not self.ctx:
+            self.v(self.title, self.txt(13) + 'align=center;fontStyle=1;', LEFT, self.bottom + 14, self.right - LEFT, 23)
         return ('<mxfile><diagram name="IDEF0"><mxGraphModel grid="0" page="0"><root>\n<mxCell id="0"/>\n<mxCell id="1" parent="0"/>\n'
                 + '\n'.join(self.cells) + '\n</root></mxGraphModel></diagram></mxfile>')
 
@@ -146,7 +173,7 @@ def save(d, path):
 
 
 # ══ «Как есть» ══════════════════════════════════════════════
-d = Diagram('A-0. Публикация и сопровождение веб-игр («как есть»)', ['Публиковать и сопровождать веб-игры'], ['A0'])
+d = Diagram('A-0. Публикация и сопровождение веб-игр («как есть»)', ['Публиковать<br>и<br>сопровождать веб-игры'], ['A0'])
 for t in ['Клиентская сборка игры', 'Описание и промо-материалы', 'Серверная сборка игры', 'Запросы на управление серверами']:
     d.inp(0, t)
 for t in ['Требования площадки к играм', 'Руководство разработчика', 'Регламент выкладки']:
@@ -173,7 +200,7 @@ d.mech('Инженер по эксплуатации', [1, 3]); d.mech('Моде
 save(d, 'as-is/decompose.drawio')
 
 # ══ «Как должно быть» ═══════════════════════════════════════
-d = Diagram('A-0. Публикация и сопровождение веб-игр («как должно быть»)', ['Публиковать и сопровождать веб-игры'], ['A0'])
+d = Diagram('A-0. Публикация и сопровождение веб-игр («как должно быть»)', ['Публиковать<br>и<br>сопровождать веб-игры'], ['A0'])
 for t in ['Клиентская сборка игры', 'Описание и промо-материалы', 'Серверная сборка игры', 'Политика оркестрации и команды управления']:
     d.inp(0, t)
 for t in ['Требования площадки к играм', 'Руководство разработчика']:

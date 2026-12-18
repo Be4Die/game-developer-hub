@@ -1,5 +1,6 @@
 export default {
   common: {
+    type: 'Type',
     back: 'Back',
     save: 'Save',
     saving: 'Saving...',
@@ -63,6 +64,9 @@ export default {
     switchLanguage: 'Select language',
   },
   auth: {
+    passwordWeak: 'Weak password',
+    passwordMedium: 'Medium password',
+    passwordStrong: 'Strong password',
     loginTitle: 'Sign in to Welwise',
     registerTitle: 'Developer Registration',
     resetPasswordTitle: 'Account Recovery',
@@ -226,6 +230,10 @@ export default {
     },
   },
   projectDraft: {
+    seoDescriptionRu: 'Short SEO description (RU)',
+    seoDescriptionEn: 'Short SEO description (EN)',
+    aboutGameRu: 'Full game description (RU)',
+    aboutGameEn: 'Full game description (EN)',
     title: 'Edit Draft',
     statusInfo: 'Current status: {status}',
     sendToModeration: 'Submit for Moderation',
@@ -414,6 +422,8 @@ export default {
     secondsShort: 'sec',
   },
   servers: {
+    underReviewNotice:
+      'The project is under moderator review. The server environment is used by the moderator to test the game.',
     overviewTitle: 'Game Server Orchestration',
     overviewSubtitle: 'Monitor active instances, builds, and computing resources',
     buildsTitle: 'Server Builds',
