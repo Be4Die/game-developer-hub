@@ -8,6 +8,6 @@ function paragraphs(sp) {
   return [...sp.text, ...(sp.next ? [`Переход: ${sp.next} ${MARK}`] : [])];
 }
 
-const countWords = (all) => all.reduce((n, sp) => n + paragraphs(sp).join(' ').split(/\s+/).filter((w) => w && w !== MARK).length, 0);
+const countWords = (all) => all.reduce((n, sp) => n + paragraphs(sp).join(' ').split(/\s+/).filter((w) => w && w !== MARK && w !== 'Переход:' && /[А-Яа-яЁёA-Za-z0-9]/.test(w)).length, 0);
 
 module.exports = { MARK, paragraphs, countWords };

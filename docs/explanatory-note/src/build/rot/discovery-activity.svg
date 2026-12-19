@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="680" height="1440" viewBox="0 0 680 1440"><g transform="translate(0 1440) rotate(-90)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" x="0" y="0" width="1440" height="680">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Liberation Serif", "Times New Roman", serif; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="32" cy="90" r="11" fill="#111"/>
+<rect x="72" y="56" width="190" height="68" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="167.0" y="85.4" text-anchor="middle" font-size="14.5" fill="#111">Получить запрос</text>
+<text x="167.0" y="103.9" text-anchor="middle" font-size="14.5" fill="#111">клиента игры</text>
+<polygon points="415,44 527,90 415,136 303,90" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="415" y="86.1" text-anchor="middle" font-size="13.5" fill="#111">За игроком</text>
+<text x="415" y="102.6" text-anchor="middle" font-size="13.5" fill="#111">закреплено место?</text>
+<rect x="318" y="178" width="194" height="62" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="415.0" y="204.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ «Место</text>
+<text x="415.0" y="222.9" text-anchor="middle" font-size="14.5" fill="#111">закреплено»</text>
+<circle cx="415" cy="272" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="415" cy="272" r="6.5" fill="#111"/>
+<rect x="575" y="56" width="200" height="68" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="675.0" y="85.4" text-anchor="middle" font-size="14.5" fill="#111">Получить активные</text>
+<text x="675.0" y="103.9" text-anchor="middle" font-size="14.5" fill="#111">экземпляры и игроков</text>
+<polygon points="930,44 1042,90 930,136 818,90" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="930" y="86.1" text-anchor="middle" font-size="13.5" fill="#111">Есть экземпляр</text>
+<text x="930" y="102.6" text-anchor="middle" font-size="13.5" fill="#111">со свободными?</text>
+<rect x="830" y="178" width="200" height="62" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="930.0" y="204.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ «Готов»:</text>
+<text x="930.0" y="222.9" text-anchor="middle" font-size="14.5" fill="#111">адреса серверов</text>
+<circle cx="930" cy="272" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="930" cy="272" r="6.5" fill="#111"/>
+<polygon points="1245,44 1353,90 1245,136 1137,90" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="1245" y="86.1" text-anchor="middle" font-size="13.5" fill="#111">Есть запускаемые</text>
+<text x="1245" y="102.6" text-anchor="middle" font-size="13.5" fill="#111">экземпляры?</text>
+<rect x="1152" y="178" width="186" height="62" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="1245.0" y="204.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ</text>
+<text x="1245.0" y="222.9" text-anchor="middle" font-size="14.5" fill="#111">«Запускается»</text>
+<circle cx="1245" cy="272" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1245" cy="272" r="6.5" fill="#111"/>
+<path d="M 43,90 L 72,90" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 262,90 L 303,90" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 415,136 L 415,178" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="420.0" y="148.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="432" y="160" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 415,240 L 415,261" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 527,90 L 575,90" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="534.5" y="66.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="550" y="78" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 775,90 L 818,90" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 930,136 L 930,178" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="935.0" y="148.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="947" y="160" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 930,240 L 930,261" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 1042,90 L 1137,90" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1072.5" y="66.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="1088" y="78" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 1245,136 L 1245,178" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1250.0" y="148.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="1262" y="160" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 1245,240 L 1245,261" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 1353,90 L 1405,90 L 1405,325 L 165,325 L 165,384" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1364.5" y="66.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="1380" y="78" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<polygon points="165,384 277,430 165,476 53,430" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="165" y="426.1" text-anchor="middle" font-size="13.5" fill="#111">Автоматическая</text>
+<text x="165" y="442.6" text-anchor="middle" font-size="13.5" fill="#111">политика игры?</text>
+<rect x="72" y="520" width="186" height="60" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="165.0" y="545.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ</text>
+<text x="165.0" y="563.9" text-anchor="middle" font-size="14.5" fill="#111">«Недоступно»</text>
+<circle cx="165" cy="616" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="165" cy="616" r="6.5" fill="#111"/>
+<polygon points="510,382 632,430 510,478 388,430" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="510" y="426.1" text-anchor="middle" font-size="13.5" fill="#111">Предел не достигнут</text>
+<text x="510" y="442.6" text-anchor="middle" font-size="13.5" fill="#111">и сборка есть?</text>
+<polygon points="510,518 618,560 510,602 402,560" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="510" y="556.1" text-anchor="middle" font-size="13.5" fill="#111">Политика с</text>
+<text x="510" y="572.6" text-anchor="middle" font-size="13.5" fill="#111">очередью?</text>
+<rect x="285" y="530" width="105" height="60" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="337.5" y="555.6" text-anchor="middle" font-size="13.5" fill="#111">Ответ</text>
+<text x="337.5" y="573.1" text-anchor="middle" font-size="13.5" fill="#111">«Очередь»</text>
+<circle cx="337" cy="622" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="337" cy="622" r="6.5" fill="#111"/>
+<rect x="635" y="530" width="115" height="60" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="692.5" y="555.6" text-anchor="middle" font-size="13.5" fill="#111">Ответ</text>
+<text x="692.5" y="573.1" text-anchor="middle" font-size="13.5" fill="#111">«Нет мест»</text>
+<circle cx="692" cy="622" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="692" cy="622" r="6.5" fill="#111"/>
+<polygon points="875,384 993,430 875,476 757,430" fill="#f7f7f7" stroke="#111" stroke-width="1.7"/>
+<text x="875" y="426.1" text-anchor="middle" font-size="13.5" fill="#111">Все заполнены и</text>
+<text x="875" y="442.6" text-anchor="middle" font-size="13.5" fill="#111">политика очереди?</text>
+<rect x="782" y="520" width="186" height="60" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="875.0" y="545.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ</text>
+<text x="875.0" y="563.9" text-anchor="middle" font-size="14.5" fill="#111">«Очередь»</text>
+<circle cx="875" cy="616" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="875" cy="616" r="6.5" fill="#111"/>
+<rect x="1060" y="396" width="200" height="68" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="1160.0" y="425.4" text-anchor="middle" font-size="14.5" fill="#111">Запустить новый</text>
+<text x="1160.0" y="443.9" text-anchor="middle" font-size="14.5" fill="#111">экземпляр в фоне</text>
+<rect x="1060" y="515" width="200" height="60" rx="12" ry="12" fill="#ffffff" stroke="#111" stroke-width="1.7"/>
+<text x="1160.0" y="540.4" text-anchor="middle" font-size="14.5" fill="#111">Ответ</text>
+<text x="1160.0" y="558.9" text-anchor="middle" font-size="14.5" fill="#111">«Запускается»</text>
+<circle cx="1160" cy="616" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1160" cy="616" r="6.5" fill="#111"/>
+<path d="M 165,476 L 165,520" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="170.5" y="490.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="186" y="502" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 165,580 L 165,605" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 277,430 L 388,430" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="318.0" y="406.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="330" y="418" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 510,478 L 510,518" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="516.5" y="488.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="532" y="500" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 402,560 L 390,560" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="388.0" y="532.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="400" y="544" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 337,590 L 337,611" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 618,560 L 635,560" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="608.5" y="532.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="624" y="544" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 692,590 L 692,611" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 632,430 L 757,430" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="680.0" y="406.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="692" y="418" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 875,476 L 875,520" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="881.0" y="490.0" width="24.0" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="893" y="502" text-anchor="middle" font-size="13" fill="#111">да</text>
+<path d="M 875,580 L 875,605" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 993,430 L 1060,430" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1009.5" y="406.0" width="31.1" height="19.0" rx="3" fill="#fff" fill-opacity="0.93"/>
+<text x="1025" y="418" text-anchor="middle" font-size="13" fill="#111">нет</text>
+<path d="M 1160,464 L 1160,515" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 1160,575 L 1160,605" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>
+</g></svg>

@@ -1,0 +1,62 @@
+@startuml k7
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam classFontStyle bold
+hide circle
+
+skinparam nodesep 27
+skinparam ranksep 52
+left to right direction
+class DeploymentService {
+  + BuildImage(…)
+  + LoadImage(…)
+  + StartInstance(…)
+}
+class DiscoveryService {
+  + GetNode(…)
+  + Heartbeat(…)
+  + GetAllInstances(…)
+}
+class BackupManager {
+  + StartAutoBackupsLoop(…)
+  + CreateBackup(…)
+  + ListBackups(…)
+}
+class Instance {
+  + ID : int64
+  + ContainerID : string
+  + ImageTag : string
+}
+class ContainerOpts {
+  + ContainerName : string
+  + ImageTag : string
+  + InternalPort : uint32
+}
+class ContainerInfo {
+  + ID : string
+  + Labels : map[string]string
+  + Status : string
+}
+interface ContainerRuntime {
+  + LoadImage(…)
+  + BuildImage(…)
+  + CleanupBuildArtifacts(…)
+}
+interface InstanceStorage {
+  + GetInstanceByID(…)
+  + GetInstancesByGameID(…)
+  + GetInstanceByContainerID(…)
+}
+DeploymentService --> InstanceStorage
+DeploymentService --> ContainerRuntime
+DeploymentService --> BackupManager
+DiscoveryService --> InstanceStorage
+DiscoveryService --> ContainerRuntime
+BackupManager --> ContainerRuntime
+ContainerRuntime ..> ContainerInfo
+InstanceStorage ..> Instance
+@enduml

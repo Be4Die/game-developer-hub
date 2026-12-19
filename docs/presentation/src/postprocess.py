@@ -71,9 +71,14 @@ for item in zin.infolist():
         else:
             first[h] = item.filename
 for item in zin.infolist():
+    if item.is_dir():
+        continue
     if item.filename.split('/')[-1] in alias and item.filename.startswith('ppt/media/'):
         continue
     data = zin.read(item.filename)
+    if item.filename.startswith('ppt/') and item.filename.endswith('.xml'):
+        # PptxGenJS задаёт en-US даже русским надписям.
+        data = data.replace(b'lang="en-US"', b'lang="ru-RU"')
     if item.filename.endswith('.rels') and alias:
         x = data.decode('utf8')
         for a, b in alias.items():

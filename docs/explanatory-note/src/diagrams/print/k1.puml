@@ -1,0 +1,54 @@
+@startuml k1
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam classFontStyle bold
+hide circle
+skinparam nodesep 27
+skinparam ranksep 52
+left to right direction
+class Node {
+  + ID : int64
+  + OwnerID : string
+  + Address : string
+  + TokenHash : []byte
+}
+class Instance {
+  + ID : int64
+  + OwnerID : string
+  + NodeID : int64
+  + ServerBuildID : int64
+}
+class ServerBuild {
+  + ID : int64
+  + OwnerID : string
+  + GameID : int64
+  + UploadedBy : int64
+}
+class GamePolicy {
+  + GameID : int64
+  + OwnerID : string
+  + Mode : OrchestrationMode
+  + TargetInstances : int32
+}
+class PlatformGrant {
+  + GameID : int64
+  + MaxInstances : int32
+  + MaxTotalCPUMillis : uint32
+  + MaxTotalMemoryMB : uint64
+}
+class QueueEntry {
+  + GameID : int64
+  + PlayerID : string
+  + Mode : string
+  + JoinTime : Time
+}
+ServerBuild "1" <-- "*" Instance : запущен из
+GamePolicy "1" ..> "*" Instance : управляет числом
+GamePolicy "1" ..> "*" QueueEntry : настраивает очередь
+QueueEntry "*" --> "0..1" Instance : место закреплено на
+PlatformGrant "0..1" ..> "*" Instance : ограничивает
+@enduml

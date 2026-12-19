@@ -1,0 +1,53 @@
+@startuml map1
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+  RoundCorner 8
+}
+skinparam nodesep 18
+skinparam ranksep 40
+left to right direction
+
+rectangle "Вход, регистрация,\nподтверждение почты" as login
+rectangle "Профиль: имя, пароль,\nязык, тема, приглашения,\nчёрный список" as profile
+rectangle "Справка и правила\nплощадки" as docs
+
+rectangle "Разработчик игры" as gdev #line.dashed {
+  rectangle "Список проектов" as projects
+  rectangle "Рабочая область проекта" as ws
+  rectangle "Черновик: описание, медиа,\nклиентская сборка, чат" as draft
+  rectangle "Песочница" as sandbox
+  rectangle "Внутриигровые товары" as purchases
+  rectangle "Аналитика" as stats
+  rectangle "Опубликованная версия" as published
+  rectangle "Участники и доступ" as access
+  rectangle "Серверы: обзор, политика\nоркестрации" as servers
+  rectangle "Серверные сборки" as sbuilds
+  rectangle "Экземпляры" as sinst
+  rectangle "Экземпляр: журналы,\nнагрузка" as inst
+  rectangle "Вычислительные узлы" as nodes
+  rectangle "Узел: роль, внешний доступ,\nсервисы данных, копии" as node
+}
+
+login --> projects : разработчик
+projects --> ws
+ws --> draft
+ws --> sandbox
+ws --> purchases
+ws --> stats
+ws --> published
+ws --> access
+ws --> servers
+servers --> sbuilds
+servers --> sinst
+sinst --> inst
+projects --> nodes
+nodes --> node
+projects ..> profile
+projects ..> docs
+@enduml

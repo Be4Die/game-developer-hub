@@ -223,7 +223,7 @@ function parse(srcRoot) {
         if (!line) continue;
         const u = /^UNIQUE\s*\(([^)]+)\)/i.exec(line);
         if (u) { uniques.push(u[1].replace(/\s+/g, '')); continue; }
-        if (/^(PRIMARY|CONSTRAINT|CHECK|FOREIGN)/i.test(line)) continue;
+        if (/^(PRIMARY|CONSTRAINT|CHECK|FOREIGN)\b/i.test(line)) continue;
         const c = /^(\w+)\s+([A-Z]+(?:\s*\(\d+\))?(?:\[\])?)(.*)$/.exec(line);
         if (!c) continue;
         const [, name, rawType, rest] = c;

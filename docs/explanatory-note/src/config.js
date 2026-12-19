@@ -2,7 +2,7 @@
 module.exports = {
   // Обозначение документа в основной надписи: ВКРБ <код направления>.<номер>.<год>.
   // Номер выдаёт кафедра (у Нурманова Р.Х. — 124); до уточнения стоит 000.
-  designation: 'ВКРБ 09.03.04.000.2027',
+  designation: 'ВКРБ 09.03.04.___.2027',
   year: 2027,
   topic: 'Автоматизированная система управления процессом публикации и сопровождения веб-игр',
   student: { group: 'ДИПРб-41', fullName: 'Наследсков Михаил Викторович', fullNameDat: 'Наследскову Михаилу Викторовичу', short: 'Наследсков М.В.' },
@@ -27,11 +27,11 @@ module.exports = {
     drawings: [
       ['Модели бизнес-процессов «как есть» и «как должно быть» (BPMN)', 'А4, 4 шт.'],
       ['Диаграммы вариантов использования', 'А4, 6 шт.'],
-      ['Инфологическая модель предметной области', 'А4, 1 шт.'],
+      ['Инфологическая модель предметной области', 'А4, 4 шт.'],
       ['Диаграммы потоков данных', 'А4, 2 шт.'],
-      ['Диаграммы классов', 'А4, 3 шт.'],
+      ['Диаграммы классов', 'А4, 8 шт.'],
       ['Даталогическая модель данных', 'А4, 5 шт.'],
-      ['Диаграммы последовательности, деятельности и состояний', 'А4, 8 шт.'],
+      ['Диаграммы последовательности, деятельности и состояний', 'А4, 11 шт.'],
       ['Диаграммы ИТ-ландшафта, архитектуры (C4) и развёртывания', 'А4, 5 шт.'],
     ],
     parts: [
@@ -49,26 +49,22 @@ module.exports = {
     ],
   },
   schedule: [
-    ['Утверждение темы проекта и обоснование актуальности', '', 'Утверждено'],
-    ['Составление и согласование технического задания на проектирование ВКР с кафедрой', '', 'Согласовано'],
-    ['Технический проект (по результатам прохождения производственно-технологической практики)', '', '100'],
-    ['Рабочий проект (по результатам прохождения преддипломной практики)', '', '100'],
-    ['Предварительная защита ВКР', '', 'Допущен к защите'],
-    ['Получение отзыва руководителя на работу', '', 'Получено'],
+    ['Утверждение темы проекта и обоснование актуальности', '', ''],
+    ['Составление и согласование технического задания на проектирование ВКР с кафедрой', '', ''],
+    ['Технический проект (по результатам прохождения производственно-технологической практики)', '', ''],
+    ['Рабочий проект (по результатам прохождения преддипломной практики)', '', ''],
+    ['Предварительная защита ВКР', '', ''],
+    ['Получение отзыва руководителя на работу', '', ''],
     ['Защита ВКР', '', ''],
   ],
   keywords: ['автоматизированная система', 'веб-игры', 'публикация игр', 'модерация', 'игровой сервер', 'оркестрация', 'политика масштабирования', 'масштабирование до нуля', 'сервисная архитектура', 'Go', 'gRPC', 'PostgreSQL', 'Docker'],
   keywordsEn: ['automated system', 'web games', 'game publishing', 'moderation', 'game server', 'orchestration', 'scaling policy', 'scale to zero', 'service architecture', 'Go', 'gRPC', 'PostgreSQL', 'Docker'],
   abstract: [
-    'Объект работы – процесс публикации и сопровождения веб-игр на игровой платформе Welwise Games. Предмет – автоматизация подготовки игры к публикации, модерации заявок и управления игровыми серверами онлайн-игр.',
-    'Цель работы – сократить подготовку и развёртывание игры с 9 дней до 1–2 часов, этап модерации с 5 до 1–2 дней и полностью исключить обращения разработчиков к инженеру по эксплуатации при публикации и обслуживании игровых серверов.',
-    'Проанализированы организационная структура площадки и бизнес-процессы «как есть», рассмотрены издательские платформы веб-игр и системы оркестрации игровых серверов. Спроектирована сервисная архитектура из четырёх доменных сервисов на Go с API-шлюзом, агентом вычислительного узла и одностраничным веб-приложением на Vue 3. Предложена модель политики оркестрации, в которой решения о запуске и остановке экземпляров принимаются по числу игроков и состоянию очереди, включая масштабирование до нуля.',
-    'Система развёрнута на стенде; 673 автоматических теста выполняются без ошибок, запрос адреса сервера обрабатывается за 1–4 мс при 750 запросах в секунду, холодный запуск экземпляра занимает около 0,6 с. Срок окупаемости затрат на разработку и внедрение составляет около 1,2 года.',
+    'На платформе Welwise Games разработчик передаёт сборку инженеру, а замечания модератора получает в переписке. Цель работы — сократить время подготовки игры и число ручных операций при её выпуске.',
+    'Разработаны веб-кабинет и серверные компоненты для управления проектами, модерации и запуска игровых серверов. При 200 запросах в секунду 99-й перцентиль времени ответа сервиса обнаружения на стенде составил 3,79 мс. Расчётный срок окупаемости — 1,23 года. Изменение сроков публикации подлежит проверке в опытной эксплуатации.',
   ],
   abstractEn: [
-    'The object of the work is the process of publishing and maintaining web games on the Welwise Games platform. The subject is automation of game preparation, moderation of requests and management of game servers for online games.',
-    'The aim is to reduce the preparation and deployment of a game from 9 days to 1–2 hours, the moderation stage from 5 to 1–2 days, and to eliminate developer requests to the operations engineer during publishing and game server maintenance.',
-    'The organizational structure of the platform and its as-is business processes were analysed, and web game publishing platforms and game server orchestration systems were reviewed. A service architecture of four domain services in Go with an API gateway, a compute node agent and a single-page Vue 3 web application was designed. An orchestration policy model is proposed in which instances are started and stopped based on the number of players and the queue state, including scaling to zero.',
-    'The system was deployed on a test bench; 673 automated tests pass, a server address request is served in 1–4 ms at 750 requests per second, and a cold start of an instance takes about 0.6 s. The payback period of the development and deployment costs is about 1.2 years.',
+    'On the Welwise Games platform, developers send game builds to an engineer and receive moderation feedback in separate messages. This project aims to shorten release preparation and reduce manual work.',
+    'The developer portal and backend services support project management, moderation and game server orchestration. At 200 requests per second, the 99th percentile of server discovery latency was 3.79 ms on the test bench. The estimated payback period is 1.23 years. The effect on publication time remains to be measured in a pilot deployment.',
   ],
 };

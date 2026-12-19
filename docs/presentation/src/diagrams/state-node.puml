@@ -8,7 +8,7 @@ state "Не в сети" as Offline
 [*] --> Unauthorized : узел объявил\nсебя сам
 [*] --> Online : подключён\nпо адресу и ключу
 Unauthorized --> Online : владелец\nподтвердил
-Online --> Offline : не отвечает\nна опрос
+Online --> Offline : истёк тайм-аут\nответа
 Offline --> Online : снова\nответил
 Online --> [*] : удалён
 Offline --> [*] : удалён

@@ -1,0 +1,60 @@
+@startuml k2
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam classFontStyle bold
+hide circle
+
+skinparam nodesep 27
+skinparam ranksep 52
+left to right direction
+class GamePolicyService {
+  + Get(…)
+  + ListAll(…)
+}
+class DiscoveryService {
+  + DiscoverServers(…)
+}
+class QueueService {
+  + Join(…)
+  + Heartbeat(…)
+  + Leave(…)
+}
+interface InstanceRepo {
+  + Create(…)
+  + GetByID(…)
+  + ListByGame(…)
+}
+interface GamePolicyRepo {
+  + Get(…)
+  + Set(…)
+  + Delete(…)
+}
+interface QueueStore {
+  + Join(…)
+  + Leave(…)
+  + Heartbeat(…)
+}
+interface QueueEventRepo {
+  + Log(…)
+  + ListEvents(…)
+  + GetStats(…)
+}
+interface InstanceStateStore {
+  + SetStatus(…)
+  + GetStatus(…)
+  + SetPlayerCount(…)
+}
+GamePolicyService --> GamePolicyRepo
+InstanceRepo <-- DiscoveryService
+InstanceStateStore <-- DiscoveryService
+GamePolicyService <-- DiscoveryService
+QueueService --> QueueStore
+QueueService --> QueueEventRepo
+QueueService --> GamePolicyService
+QueueService --> InstanceRepo
+QueueService --> InstanceStateStore
+@enduml

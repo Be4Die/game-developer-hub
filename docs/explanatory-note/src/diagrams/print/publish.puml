@@ -1,0 +1,30 @@
+@startuml publish
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+autonumber
+actor "Разработчик" as Dev
+actor "Модератор" as Mod
+participant "API-шлюз" as GW
+participant "Сервис\nуправления\nпроектами" as PM
+participant "Сервис\nмодерации" as MS
+participant "Объектное\nхранилище" as S3
+Dev -> GW : отправить проект на модерацию
+GW -> PM : передать заявку
+PM -> MS : создать заявку\nс данными версии
+MS --> PM : номер заявки
+PM --> Dev : проект «На модерации»,\nчерновик заблокирован
+Mod -> MS : взять заявку в работу\n(статус «В проверке»)
+Mod -> MS : одобрить заявку
+MS -> PM : опубликовать\nверсию сборки
+PM -> S3 : разместить файлы сборки\nв каталоге игр
+S3 --> PM : адрес игры
+PM -> PM : создать релиз,\nснять блокировку черновика
+PM --> MS : игра опубликована\n(проект «Опубликован»)
+MS -> MS : сохранить решение
+MS --> Dev : решение в чате проекта\n(статус «Одобрена»)
+MS -> MS : записать итоговый снимок
+@enduml

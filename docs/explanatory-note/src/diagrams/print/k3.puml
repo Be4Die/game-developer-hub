@@ -1,0 +1,64 @@
+@startuml k3
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam classFontStyle bold
+hide circle
+skinparam nodesep 27
+skinparam ranksep 52
+left to right direction
+class Project {
+  + ID : int64
+  + OwnerID : string
+  + Status : ProjectStatus
+  + IsOnline : bool
+}
+class Draft {
+  + ProjectID : int64
+  + TitleRu : string
+  + TitleEn : string
+  + SeoRu : string
+}
+class Build {
+  + ID : int64
+  + ProjectID : int64
+  + Version : string
+  + FilePath : string
+}
+class Release {
+  + ID : int64
+  + ProjectID : int64
+  + Version : string
+  + TitleRu : string
+}
+class DeploymentRecord {
+  + ID : int64
+  + ProjectID : int64
+  + Environment : DeploymentEnvironment
+  + Version : string
+}
+class Member {
+  + ID : int64
+  + ProjectID : int64
+  + UserID : string
+  + UserEmail : string
+}
+class Invitation {
+  + ID : int64
+  + ProjectID : int64
+  + ProjectTitle : string
+  + ProjectIcon : string
+}
+Project *-- Draft
+Project "1" *-- "*" Build : содержит
+Project "1" *-- "*" Release : содержит
+Project "1" *-- "*" DeploymentRecord : журнал
+Project "1" *-- "*" Member : участники
+Project "1" *-- "*" Invitation : приглашения
+Release "*" --> "1" Build : публикует
+Draft "*" --> "0..1" Build : активная сборка
+Invitation ..> Member : при принятии
+@enduml

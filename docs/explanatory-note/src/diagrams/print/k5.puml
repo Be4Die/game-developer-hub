@@ -1,0 +1,69 @@
+@startuml k5
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam classFontStyle bold
+hide circle
+skinparam nodesep 27
+skinparam ranksep 52
+
+class ModerationService {
+  + SubmitDraft(…)
+  + ListRequests(…)
+  + GetRequest(…)
+}
+class ModerationRequest {
+  + ID : int64
+  + ProjectID : int64
+  + OwnerID : string
+}
+class ModerationSnapshot {
+  + ID : int64
+  + RequestID : int64
+  + ProjectID : int64
+}
+class ChatMessage {
+  + ID : int64
+  + ProjectID : int64
+  + RequestID : int64
+}
+class Attachment {
+  + ID : string
+  + ProjectID : int64
+  + MessageID : int64
+}
+interface RequestRepo {
+  + Create(…)
+  + Get(…)
+  + GetLatestByProject(…)
+}
+interface MessageRepo {
+  + Create(…)
+  + ListByProject(…)
+  + ListActiveChats(…)
+}
+interface AttachmentRepo {
+  + Create(…)
+  + Get(…)
+  + GetByIDs(…)
+}
+interface SnapshotRepo {
+  + Save(…)
+  + GetByRequestID(…)
+  + GetByProjectID(…)
+}
+ModerationService --> RequestRepo
+ModerationService --> MessageRepo
+ModerationService --> AttachmentRepo
+ModerationService --> SnapshotRepo
+ChatMessage *-- Attachment
+RequestRepo ..> ModerationRequest
+MessageRepo ..> ChatMessage
+AttachmentRepo ..> Attachment
+SnapshotRepo ..> ModerationSnapshot
+ModerationRequest "1" *-- "*" ChatMessage : переписка
+ModerationRequest "1" *-- "0..*" ModerationSnapshot : решения
+@enduml

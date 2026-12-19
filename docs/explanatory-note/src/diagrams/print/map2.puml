@@ -1,0 +1,44 @@
+@startuml map2
+!include ../../../../uml/style.iuml
+skinparam dpi 96
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+  RoundCorner 8
+}
+skinparam nodesep 18
+skinparam ranksep 40
+left to right direction
+
+rectangle "Вход, регистрация,\nподтверждение почты" as login
+rectangle "Профиль: имя, пароль,\nязык, тема, приглашения,\nчёрный список" as profile
+rectangle "Справка и правила\nплощадки" as docs
+
+rectangle "Модератор" as gmod #line.dashed {
+  rectangle "Очередь заявок" as queue
+  rectangle "Проверка проекта\nпо шагам, вердикт" as review
+  rectangle "Диалоги" as chats
+  rectangle "Журнал решений" as journal
+  rectangle "Аудит-снимок решения" as snapshot
+  rectangle "Каталог опубликованных игр" as catalog
+}
+rectangle "Администратор" as gadm #line.dashed {
+  rectangle "Разработчики" as adevs
+  rectangle "Модераторы" as amods
+  rectangle "Показатели модератора" as amod
+}
+
+login --> queue : модератор
+login --> catalog : администратор
+queue --> review
+chats --> review
+journal --> snapshot
+catalog --> journal
+catalog --> adevs
+catalog --> amods
+amods --> amod
+queue ..> profile
+@enduml

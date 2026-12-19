@@ -138,7 +138,7 @@ function jpgSize(file) {
 const px = (mm) => Math.round((mm / 25.4) * 96);
 
 /** Изображение: SVG c PNG-заменой, если есть оба файла; иначе PNG/JPG. widthMm — желаемая ширина. */
-function imageRun(base, widthMm, maxHmm) {
+function imageRun(base, widthMm, maxHmm, measureOnly = false) {
   const svg = base + '.svg', png = base + '.png', jpg = base + '.jpg';
   let raster, rtype;
   if (fs.existsSync(png)) { raster = png; rtype = 'png'; } else if (fs.existsSync(jpg)) { raster = jpg; rtype = 'jpg'; } else throw new Error('нет изображения ' + base);
@@ -146,6 +146,8 @@ function imageRun(base, widthMm, maxHmm) {
   let w = widthMm, h = (widthMm * sz.h) / sz.w;
   if (maxHmm && h > maxHmm) { w = (w * maxHmm) / h; h = maxHmm; }
   const transformation = { width: px(w), height: px(h) };
+  // Метки пагинации требуют только размеров. Чистовой проход встраивает оригинал.
+  if (measureOnly) return new D.ImageRun({ type: 'png', data: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'), transformation });
   const data = fs.readFileSync(raster);
   if (fs.existsSync(svg)) {
     const svgData = fs.readFileSync(svg);
@@ -220,11 +222,13 @@ class Renderer {
     }
     const ind = { h2: 5, h3: 7.5, h4: 10 }[b.t];
     const sp = { h2: 240, h3: 120, h4: 120 }[b.t];
-    return [P([new D.TextRun({ text: (b.num ? b.num + ' ' : '') + text, bold: true, font: FONT }), ...this.marker(id)], { align: D.AlignmentType.LEFT, indent: { firstLine: tw(ind) }, line: 240, before: sp, after: sp, keepNext: true, keepLines: true, outlineLevel: level })];
+    return [P([new D.TextRun({ text: (b.num ? b.num + ' ' : '') + text, bold: true, font: FONT }), ...this.marker(id)], { align: D.AlignmentType.LEFT, indent: { firstLine: tw(ind) }, line: 240, before: sp, after: sp, pageBreakBefore: b.pageBreak, keepNext: true, keepLines: true, outlineLevel: level })];
   }
   para(b) {
     const al = b.align ? { left: D.AlignmentType.LEFT, center: D.AlignmentType.CENTER, right: D.AlignmentType.RIGHT }[b.align] : undefined;
-    return [P(runs(this.reg, b.text), { keepNext: b.keepNext, indent: b.noIndent ? { firstLine: 0 } : undefined, align: al })];
+    const parts = runs(this.reg, b.text);
+    if (b.footnote) parts.push(new D.FootnoteReferenceRun(b.footnote.id));
+    return [P(parts, { keepLines: b.keepLines, keepNext: b.keepNext, indent: b.noIndent ? { firstLine: 0 } : undefined, align: al })];
   }
   list(b) {
     const inst = ++this.listInstance;
@@ -234,7 +238,7 @@ class Renderer {
   figure(b) {
     this.stats.fig++;
     const maxH = b.maxH ?? TEXT_H_MM - 45;
-    const img = imageRun(path.join(this.opts.root, b.file), b.w ?? 160, maxH);
+    const img = imageRun(path.join(this.opts.root, b.file), b.w ?? 160, maxH, this.opts.markers);
     return [
       P([img], { align: D.AlignmentType.CENTER, indent: { firstLine: 0 }, line: 240, before: 120, keepNext: true }),
       P([new D.TextRun({ text: `Рисунок ${b._n} – ${resolveText(this.reg, b.caption)}`, font: FONT, size: 20 })], { align: D.AlignmentType.CENTER, indent: { firstLine: 0 }, line: 240, before: 120, after: 120 }),
@@ -271,7 +275,7 @@ class Renderer {
   table(b) {
     this.stats.tab++;
     const tIndex = ++this.tableNo;
-    const size = (b.font ?? 12) * 2;
+    const size = Math.max(10, b.font ?? 10) * 2;
     const totalW = TEXT_W;
     const sum = b.cols.reduce((a, c) => a + c, 0);
     const widths = b.cols.map((c) => Math.floor((c / sum) * totalW));
@@ -281,13 +285,13 @@ class Renderer {
     // Целиком удерживаются только совсем короткие таблицы (до 3 строк); остальные переносятся
     // по строкам с оформлением «Продолжение таблицы», чтобы не оставлять пустую часть страницы.
     const nRows = b.rows.length;
-    const keepRow = (i) => i < nRows - 1 && nRows <= (b.keepMax ?? 3);
+    const keepRow = (i) => i < nRows - 1 && (i === 0 || i === nRows - 2 || nRows <= (b.keepMax ?? 3));
     const cell = (text, j, head, keep, markerId) => {
       const paras = String(text).split('\n').map((line) => new D.Paragraph({
-        children: head ? [new D.TextRun({ text: resolveText(this.reg, line), bold: true, font: FONT, size })] : runs(this.reg, line, { size }),
+        children: head ? [new D.TextRun({ text: resolveText(this.reg, line), bold: true, font: FONT, size })] : [...runs(this.reg, line, { size }), ...(markerId ? this.marker(markerId) : [])],
         alignment: head ? D.AlignmentType.CENTER : align(j), spacing: { line: 240, before: 0, after: 0 }, keepNext: keep,
       }));
-      if (markerId) paras.push(new D.Paragraph({ children: this.marker(markerId), spacing: { line: 240, before: 0, after: 0 }, keepNext: keep }));
+
       return new D.TableCell({ width: { size: widths[j], type: D.WidthType.DXA }, borders: border(), verticalAlign: head ? D.VerticalAlign.CENTER : D.VerticalAlign.TOP, margins: { left: tw(1.5), right: tw(1.5), top: tw(0.5), bottom: tw(0.5) }, children: paras });
     };
     const header = () => (b.headRows ?? [b.head]).map((hr) => new D.TableRow({ tableHeader: true, cantSplit: true, children: hr.map((h, j) => cell(h, j, true, true)) }));
@@ -320,7 +324,7 @@ class Renderer {
       case 'tab': return this.table(b);
       case 'raw': return b.make(this);
       case 'pb': return [new D.Paragraph({ children: [new D.PageBreak()] })];
-      case 'img': return [P([imageRun(path.join(this.opts.root, b.file), b.w ?? 165, b.maxH ?? TEXT_H_MM - 10)], { align: D.AlignmentType.CENTER, indent: { firstLine: 0 }, line: 240, pageBreakBefore: b.pageBreak })];
+      case 'img': return [P([imageRun(path.join(this.opts.root, b.file), b.w ?? 165, b.maxH ?? TEXT_H_MM - 10, this.opts.markers)], { align: D.AlignmentType.CENTER, indent: { firstLine: 0 }, line: 240, pageBreakBefore: b.pageBreak })];
       default: throw new Error('неизвестный блок ' + b.t);
     }
   }

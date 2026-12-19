@@ -1,6 +1,6 @@
 // Сборка пояснительной записки ВКР: docs/Пояснительная_записка_ВКР.docx
 // Запуск: NODE_PATH=../../presentation/src/node_modules node build.js
-// Проходы: 1–3 — с невидимыми метками, LibreOffice рисует PDF, по нему находятся страницы
+// Проходы: 1–8 — с невидимыми метками, LibreOffice рисует PDF, по нему находятся страницы
 // заголовков и места разрыва длинных таблиц; последний проход — чистовой, без меток.
 const fs = require('fs');
 const path = require('path');
@@ -80,7 +80,7 @@ function titlePage() {
   const S = CFG.student, SV = CFG.supervisor;
   return [
     ...universityHeader(),
-    line('Институт Информационных технологий и коммуникаций', { align: LEFT, before: 180, after: 120 }),
+    line('Институт информационных технологий и коммуникаций', { align: LEFT, before: 180, after: 120 }),
     line([t('Направление подготовки '), UL('09.03.04 Программная инженерия')], { after: 120 }),
     line([t('Профиль '), UL('Разработка программно-информационных систем')], { after: 120 }),
     line([t('Кафедра '), UL('Автоматизированные системы обработки информации и управления')], { after: 480 }),
@@ -130,17 +130,17 @@ function taskPages() {
     ...approveBlock(95),
     line([t('З А Д А Н И Е', { bold: true })], { align: C }),
     line('на выполнение выпускной квалификационной работы', { align: C, after: 200 }),
-    line([t('Обучающемуся учебной группы '), UL(S.group), t(' института '), UL('Информационных технологий и коммуникаций')], { line: 280 }),
+    line([t('Обучающемуся учебной группы '), UL(S.group), t(' института '), UL('информационных технологий и коммуникаций')], { line: 280 }),
     line([UL(S.fullNameDat)], { before: 100 }),
     line([small('(фамилия, имя, отчество – полностью)')], { after: 120 }),
     line([t('ТЕМА ВЫПУСКНОЙ КВАЛИФИКАЦИОННОЙ РАБОТЫ', { bold: true })], { align: C }),
     line([UL(CFG.topic)], { line: 280, after: 120 }),
     line([t('Тема ВКР сформулирована в соответствии с запросом '), UL(CFG.customerShort)], { line: 280, after: 120 }),
-    line('Утверждена распоряжением директора института Информационных технологий и коммуникаций (распоряжение от «___» ____________ 20___ г. № ___)', { line: 280, after: 120 }),
+    line('Утверждена распоряжением директора института информационных технологий и коммуникаций (распоряжение от «___» ____________ 20___ г. № ___)', { line: 280, after: 120 }),
     line([t('РУКОВОДИТЕЛЬ ВЫПУСКНОЙ КВАЛИФИКАЦИОННОЙ РАБОТЫ', { bold: true })], { align: C }),
     line([UL(`${SV.fullName}, ${SV.degreeLong}`)]),
     line([small('(фамилия, имя, отчество – полностью, ученая степень, ученое звание)')], { after: 120 }),
-    line('Утвержден распоряжением директора института Информационных технологий и коммуникаций (распоряжение от «___» ____________ 20___ г. № ___)', { line: 280, after: 160 }),
+    line('Утвержден распоряжением директора института информационных технологий и коммуникаций (распоряжение от «___» ____________ 20___ г. № ___)', { line: 280, after: 160 }),
     line('Представление выпускной квалификационной работы на кафедру «___» ____________ 20___ г.', { line: 280 }),
     line('Дата защиты «___» ____________ 20___ г.'),
     line([t('Целевая установка и исходные данные: ', { bold: true }), t(CFG.task.setting)], { line: 260, align: J, pageBreakBefore: true }),
@@ -242,11 +242,11 @@ function abstractPages(counts) {
   const body = (s) => P([t(s)]);
   return [
     head('РЕФЕРАТ'),
-    body(`с. ${counts.pages}, рис. ${counts.fig}, табл. ${counts.tab}, прил. ${counts.app}`),
+    body(`с. ${counts.pages}, рис. ${counts.fig}, табл. ${counts.tab}, прил. ${counts.app}, источников ${counts.refs}`),
     body(CFG.keywords.join(', ').toUpperCase() + '.'),
     ...CFG.abstract.map(body),
     head('ANNOTATION'),
-    body(`p. ${counts.pages}, fig. ${counts.fig}, tab. ${counts.tab}, app. ${counts.app}`),
+    body(`p. ${counts.pages}, fig. ${counts.fig}, tab. ${counts.tab}, app. ${counts.app}, references ${counts.refs}`),
     body(CFG.keywordsEn.join(', ').toUpperCase() + '.'),
     ...CFG.abstractEn.map(body),
   ];
@@ -311,7 +311,7 @@ function buildDoc(opts) {
   const r = new L.Renderer(reg, { root: ROOT, work: WORK, markers: opts.markers, splits: opts.splits });
   const main = [];
   for (const b of blocks) main.push(...r.render(b));
-  const counts = { pages: opts.pages ?? 99, fig: r.stats.fig, tab: r.stats.tab, app: reg.counts.app };
+  const counts = { pages: opts.pages ?? 99, fig: r.stats.fig, tab: r.stats.tab, app: reg.counts.app, refs: reg.citeOrder.length };
   const tocEntries = r.stats.headings.filter((h) => h.toc && h.level <= 3).map((h) => ({ ...h, page: opts.headPages?.[h.id] ?? 99 }));
   const front = [...titlePage(), new D.Paragraph({ children: [new D.PageBreak()] }), ...taskPages(), ...schedulePage(), ...abstractPages(counts), ...tocPages(tocEntries)];
   const doc = new D.Document({
@@ -320,6 +320,12 @@ function buildDoc(opts) {
       default: { document: { run: { font: FONT, size: 24 }, paragraph: { spacing: { line: 360 } } } },
       paragraphStyles: [],
     },
+    footnotes: Object.fromEntries(blocks.filter(b => b.footnote).map(b => [
+      b.footnote.id, { children: [new D.Paragraph({
+        children: [new D.TextRun({ text: b.footnote.text, font: FONT, size: 20 })],
+        alignment: D.AlignmentType.BOTH, spacing: { line: 240, after: 0 },
+      })] },
+    ])),
     numbering: numberingConfig(),
     features: { updateFields: false },
     sections: [
@@ -354,7 +360,7 @@ function scanMarkers(pdf) {
 async function main() {
   prepareAssets();
   let splits = {}, headPages = {}, tableStart = {}, pages;
-  const tmp = path.join(WORK, 'pz.docx');
+  const tmp = path.join(WORK, 'pagination.docx');
   for (let pass = 1; pass <= 8; pass++) {
     const { doc, stats } = buildDoc({ markers: true, splits, headPages, pages });
     await writeDocx(doc, tmp);
@@ -394,6 +400,7 @@ async function main() {
           if (where[`T${tb.tIndex}R${i}`] > startPage) { overflow = i; break; }
         }
         if (overflow > 0) {
+          if (to - overflow === 1 && overflow - from >= 3) overflow--;
           newSplits[tb.tIndex] = [...cur.slice(0, s), overflow];
           changed = true;
           break;
@@ -405,6 +412,8 @@ async function main() {
     splits = newSplits; headPages = newHead; tableStart = newStart;
     if (!changed && !headChanged && pass > 1) break;
   }
+  fs.unlinkSync(tmp);
+  fs.unlinkSync(path.join(WORK, 'pagination.pdf'));
   const { doc, counts } = buildDoc({ markers: false, splits, headPages, pages });
   await writeDocx(doc, OUT_DOCX);
   fs.copyFileSync(OUT_DOCX, path.join(WORK, 'final.docx'));
