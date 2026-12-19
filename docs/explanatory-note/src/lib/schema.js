@@ -234,7 +234,7 @@ function parse(srcRoot) {
         const keys = [];
         if (/PRIMARY KEY/i.test(rest) || /SERIAL/.test(type) && name === 'id') keys.push('PK');
         const fk = /REFERENCES (\w+)/i.exec(rest);
-        if (fk) keys.push('FK → ' + fk[1]);
+        if (fk) keys.push('FK (' + fk[1] + ')');
         if (/\bUNIQUE\b/i.test(rest)) keys.push('UQ');
         const notNull = /NOT NULL|PRIMARY KEY/i.test(rest) || /SERIAL/.test(type);
         const desc = COLS[`${table}.${name}`] || COLS[name];

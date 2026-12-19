@@ -14,6 +14,12 @@ const LIST = [
   ['explanatory-note/src/diagrams/dfd-0', 'dfd-0'],
   ['deployment/deployment', 'deployment'],
   ['uml/instance-state', 'instance-state'],
+  ['classes/orchestrator-entities', 'cls-orchestrator-entities'],
+  ['classes/projects-entities', 'cls-projects-entities'],
+  ['data-model/projects', 'dm-projects'],
+  ['data-model/moderation', 'dm-moderation'],
+  ['data-model/orchestrator', 'dm-orchestrator'],
+  ['data-model/orchestrator-policies', 'dm-orchestrator-policies'],
 ];
 
 function svgSize(svg) {

@@ -36,6 +36,8 @@ const BLOCKS = [
   ...require('./content/ch2'),
   ...require('./content/ch3'),
   ...require('./content/ch4'),
+  ...require('./content/ch5'),
+  ...require('./content/ch6'),
   ...require('./content/conclusion'),
 ];
 const APPENDIX = require('./content/appendix');
@@ -353,7 +355,7 @@ async function main() {
   prepareAssets();
   let splits = {}, headPages = {}, tableStart = {}, pages;
   const tmp = path.join(WORK, 'pz.docx');
-  for (let pass = 1; pass <= 6; pass++) {
+  for (let pass = 1; pass <= 8; pass++) {
     const { doc, stats } = buildDoc({ markers: true, splits, headPages, pages });
     await writeDocx(doc, tmp);
     const pdf = toPdf(tmp);

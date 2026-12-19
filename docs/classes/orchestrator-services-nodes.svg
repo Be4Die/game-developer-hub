@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1140" viewBox="0 0 1340 1140">
+<defs>
+  <marker id="uml-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#111" stroke-width="1.6"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Liberation Serif", "Times New Roman", serif; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="40" width="500" height="128.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="40" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="59" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">NodeService</text>
+<line x1="30" y1="66" x2="530" y2="66" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="82.0" font-size="14" fill="#111">+RegisterNode(params) : Node</text>
+<text x="39" y="100.5" font-size="14" fill="#111">+AnnounceNode(params) : AnnounceResult</text>
+<text x="39" y="119.0" font-size="14" fill="#111">+ListNodes(ownerID, status) : []EnrichedNode</text>
+<text x="39" y="137.5" font-size="14" fill="#111">+SyncInstances(nodeID, activeIDs)</text>
+<text x="39" y="156.0" font-size="14" fill="#111">+UpdateIngress(ownerID, nodeID, mode)</text>
+<rect x="30" y="305" width="500" height="128.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="305" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="324" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">InstanceService</text>
+<line x1="30" y1="331" x2="530" y2="331" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="347.0" font-size="14" fill="#111">+StartInstance(params) : Instance</text>
+<text x="39" y="365.5" font-size="14" fill="#111">+StopInstance(ownerID, gameID, instanceID)</text>
+<text x="39" y="384.0" font-size="14" fill="#111">+RestartInstance(ownerID, gameID, instanceID)</text>
+<text x="39" y="402.5" font-size="14" fill="#111">+DeleteInstance(ownerID, gameID, instanceID)</text>
+<text x="39" y="421.0" font-size="14" fill="#111">+StreamInstanceLogs(ownerID, instanceID) : LogStream</text>
+<rect x="30" y="610" width="500" height="91.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="610" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="629" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">PlatformAccessService</text>
+<line x1="30" y1="636" x2="530" y2="636" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="652.0" font-size="14" fill="#111">+GrantAccess(projectID, limits) : PlatformGrant</text>
+<text x="39" y="670.5" font-size="14" fill="#111">+RevokeAccess(projectID)</text>
+<text x="39" y="689.0" font-size="14" fill="#111">+GetGrant(projectID) : PlatformGrant</text>
+<rect x="30" y="845" width="500" height="110.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="845" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="864" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">BuildPipeline</text>
+<line x1="30" y1="871" x2="530" y2="871" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="887.0" font-size="14" fill="#111">+UploadBuild(params) : ServerBuild</text>
+<text x="39" y="905.5" font-size="14" fill="#111">+ListBuilds(gameID) : []ServerBuild</text>
+<text x="39" y="924.0" font-size="14" fill="#111">+GetBuild(gameID, version) : ServerBuild</text>
+<text x="39" y="942.5" font-size="14" fill="#111">+DeleteBuild(gameID, version)</text>
+<rect x="810" y="30" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="30" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="47" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="68" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">NodeRepo</text>
+<line x1="810" y1="78" x2="1310" y2="78" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="94.0" font-size="14" fill="#111">+Create(node) / Update(node)</text>
+<text x="819" y="112.5" font-size="14" fill="#111">+GetByID(id) / GetByAddress(addr) : Node</text>
+<text x="819" y="131.0" font-size="14" fill="#111">+UpdateLastPing(id) / UpdateRole(id, role)</text>
+<rect x="810" y="225" width="500" height="95.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="225" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="242" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="263" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">ManagedServiceRepo &amp; BackupRepo</text>
+<line x1="810" y1="273" x2="1310" y2="273" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="289.0" font-size="14" fill="#111">+CreateService(s) / ListByNode(nodeID)</text>
+<text x="819" y="307.5" font-size="14" fill="#111">+CreateBackup(b) / DeleteBackup(id)</text>
+<rect x="810" y="400" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="400" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="417" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="438" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">InstanceRepo</text>
+<line x1="810" y1="448" x2="1310" y2="448" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="464.0" font-size="14" fill="#111">+Create(instance) / Update(instance)</text>
+<text x="819" y="482.5" font-size="14" fill="#111">+ListByGame(gameID) / Delete(id)</text>
+<text x="819" y="501.0" font-size="14" fill="#111">+CountByGame(gameID) : int</text>
+<rect x="810" y="595" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="595" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="612" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="633" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">PlatformAccessRepo</text>
+<line x1="810" y1="643" x2="1310" y2="643" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="659.0" font-size="14" fill="#111">+SaveGrant(g) / RevokeGrant(gameID)</text>
+<text x="819" y="677.5" font-size="14" fill="#111">+HasApprovedAccess(gameID) : bool</text>
+<text x="819" y="696.0" font-size="14" fill="#111">+CountPlatformInstances(gameID) : int</text>
+<rect x="810" y="795" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="795" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="812" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="833" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">BuildStorage</text>
+<line x1="810" y1="843" x2="1310" y2="843" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="859.0" font-size="14" fill="#111">+Create(build) / Delete(id)</text>
+<text x="819" y="877.5" font-size="14" fill="#111">+GetByVersion(gameID, version) : ServerBuild</text>
+<text x="819" y="896.0" font-size="14" fill="#111">+CountActiveInstancesByBuild(id) : int</text>
+<rect x="810" y="980" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="980" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="997" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс gRPC»</text>
+<text x="1060.0" y="1018" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">NodeClient</text>
+<line x1="810" y1="1028" x2="1310" y2="1028" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="1044.0" font-size="14" fill="#111">+BuildImage(addr, key, archive)</text>
+<text x="819" y="1062.5" font-size="14" fill="#111">+StartInstance / StopInstance / DeleteInstance</text>
+<text x="819" y="1081.0" font-size="14" fill="#111">+StreamLogs(addr, key, instanceID)</text>
+<path d="M 530,85 L 810,85" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,120 L 670,120 L 670,285 L 810,285" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,155 L 755,155 L 755,1020 L 810,1020" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,335 L 620,335 L 620,130 L 810,130" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,365 L 710,365 L 710,445 L 810,445" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,395 L 660,395 L 660,645 L 810,645" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,422 L 710,422 L 710,1055 L 810,1055" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,675 L 810,675" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,890 L 810,890" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,930 L 660,930 L 660,1085 L 810,1085" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+</svg>

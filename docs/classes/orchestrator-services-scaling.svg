@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1120" viewBox="0 0 1340 1120">
+<defs>
+  <marker id="uml-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#111" stroke-width="1.6"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Liberation Serif", "Times New Roman", serif; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="30" width="500" height="73.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="30" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="49" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">DiscoveryService</text>
+<line x1="30" y1="56" x2="530" y2="56" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="72.0" font-size="14" fill="#111">+DiscoverServers(gameID, playerID) : DiscoveryResult</text>
+<text x="39" y="90.5" font-size="14" fill="#111">-tryAcquirePendingStart(gameID) : bool</text>
+<rect x="30" y="210" width="500" height="128.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="210" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="229" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">QueueService</text>
+<line x1="30" y1="236" x2="530" y2="236" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="252.0" font-size="14" fill="#111">+Join(gameID, playerID, mode) : QueueStatusResult</text>
+<text x="39" y="270.5" font-size="14" fill="#111">+Heartbeat(gameID, playerID) : QueueStatusResult</text>
+<text x="39" y="289.0" font-size="14" fill="#111">+Leave(gameID, playerID)</text>
+<text x="39" y="307.5" font-size="14" fill="#111">+ProcessQueue(gameID)</text>
+<text x="39" y="326.0" font-size="14" fill="#111">+CleanupExpired(gameID, policy) : []string</text>
+<rect x="30" y="495" width="500" height="91.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="495" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="514" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">PolicyService</text>
+<line x1="30" y1="521" x2="530" y2="521" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="537.0" font-size="14" fill="#111">+GetPolicy(gameID) : GamePolicy</text>
+<text x="39" y="555.5" font-size="14" fill="#111">+UpsertPolicy(gameID, policy) : GamePolicy</text>
+<text x="39" y="574.0" font-size="14" fill="#111">+EvaluateScaling(gameID, state) : ScalingAction</text>
+<rect x="30" y="745" width="500" height="110.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="30" y="745" width="500" height="26" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="280.0" y="764" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">HeartbeatService</text>
+<line x1="30" y1="771" x2="530" y2="771" stroke="#111" stroke-width="1.3"/>
+<text x="39" y="787.0" font-size="14" fill="#111">+Run(ctx)</text>
+<text x="39" y="805.5" font-size="14" fill="#111">+PollNodes(ctx)</text>
+<text x="39" y="824.0" font-size="14" fill="#111">+RestoreInstanceStatuses(ctx)</text>
+<text x="39" y="842.5" font-size="14" fill="#111">+EnforcePolicies(ctx)</text>
+<rect x="810" y="30" width="500" height="132.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="30" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="47" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="68" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">InstanceStateStore</text>
+<line x1="810" y1="78" x2="1310" y2="78" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="94.0" font-size="14" fill="#111">+SetStatus(instanceID, status)</text>
+<text x="819" y="112.5" font-size="14" fill="#111">+SetPlayerCount(instanceID, count)</text>
+<text x="819" y="131.0" font-size="14" fill="#111">+GetQueueSize(instanceID) : uint32</text>
+<text x="819" y="149.5" font-size="14" fill="#111">+SetUsage(instanceID, usage)</text>
+<rect x="810" y="235" width="500" height="132.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="235" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="252" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="273" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">QueueStore</text>
+<line x1="810" y1="283" x2="1310" y2="283" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="299.0" font-size="14" fill="#111">+Enqueue(gameID, playerID)</text>
+<text x="819" y="317.5" font-size="14" fill="#111">+ReserveSlot(gameID, playerID, ttl)</text>
+<text x="819" y="336.0" font-size="14" fill="#111">+GetPosition(gameID, playerID) : int</text>
+<text x="819" y="354.5" font-size="14" fill="#111">+RemoveExpired(gameID) : []string</text>
+<rect x="810" y="445" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="445" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="462" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="483" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">PolicyRepo</text>
+<line x1="810" y1="493" x2="1310" y2="493" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="509.0" font-size="14" fill="#111">+GetByGame(gameID) : GamePolicy</text>
+<text x="819" y="527.5" font-size="14" fill="#111">+Upsert(policy)</text>
+<text x="819" y="546.0" font-size="14" fill="#111">+ListActive() : []GamePolicy</text>
+<rect x="810" y="640" width="500" height="132.0" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="640" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="657" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="678" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">InstanceRepo</text>
+<line x1="810" y1="688" x2="1310" y2="688" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="704.0" font-size="14" fill="#111">+Create(instance) / Update(instance)</text>
+<text x="819" y="722.5" font-size="14" fill="#111">+ListByGame(gameID) : []Instance</text>
+<text x="819" y="741.0" font-size="14" fill="#111">+ListByNode(nodeID) : []Instance</text>
+<text x="819" y="759.5" font-size="14" fill="#111">+CountByGame(gameID) : int</text>
+<rect x="810" y="865" width="500" height="113.5" rx="4" ry="4" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<rect x="810" y="865" width="500" height="48" rx="4" ry="4" fill="#f2f2f2" stroke="#111" stroke-width="1.6"/>
+<text x="1060.0" y="882" text-anchor="middle" font-size="13" font-style="italic" fill="#333">«интерфейс»</text>
+<text x="1060.0" y="903" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">NodeStateStore</text>
+<line x1="810" y1="913" x2="1310" y2="913" stroke="#111" stroke-width="1.3"/>
+<text x="819" y="929.0" font-size="14" fill="#111">+UpdateHeartbeat(nodeID, usage)</text>
+<text x="819" y="947.5" font-size="14" fill="#111">+GetUsage(nodeID) : ResourceUsage</text>
+<text x="819" y="966.0" font-size="14" fill="#111">+GetActiveInstanceCount(nodeID) : int</text>
+<path d="M 530,52 L 810,52" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,68 L 745,68 L 745,285 L 810,285" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,84 L 705,84 L 705,480 L 810,480" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,96 L 665,96 L 665,680 L 810,680" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,245 L 625,245 L 625,110 L 810,110" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,285 L 665,285 L 665,315 L 810,315" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,325 L 625,325 L 625,505 L 810,505" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,540 L 810,540" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,775 L 585,775 L 585,555 L 810,555" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,805 L 625,805 L 625,730 L 810,730" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+<path d="M 530,835 L 705,835 L 705,940 L 810,940" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#uml-open)"/>
+</svg>
