@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+skinparam nodesep 48
+skinparam ranksep 21
+skinparam linetype ortho
+node "Рабочее место" as client <<device>> {
+ node "Браузер" <<executionEnvironment>>
+}
+node "Сервер платформы" as host <<device>> {
+ node "Docker Engine" <<executionEnvironment>> {
+ artifact "gdh-prod-nginx\ngdh-prod-gateway" as gateway
+ artifact "gdh-prod-sso\ngdh-prod-project-manager\ngdh-prod-moderation" as svc
+ artifact "gdh-prod-orchestrator\ngdh-prod-ingress-proxy" as orch
+ artifact "postgres:17-alpine\nvalkey:8-alpine\nchrislusf/seaweedfs:4.46" as data
+ gateway -[hidden]down- svc
+ svc -[hidden]down- orch
+ orch -[hidden]down- data
+ }
+}
+node "Вычислительный узел" as worker <<device>> {
+ node "Docker Engine" as eng <<executionEnvironment>> {
+ artifact "Образ агента узла" as agent
+ artifact "Образ игрового сервера" as game
+ agent -[hidden]down- game
+ }
+}
+client -right- host
+host -right- worker
+@enduml

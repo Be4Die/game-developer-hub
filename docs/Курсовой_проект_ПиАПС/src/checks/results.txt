@@ -1,0 +1,22 @@
+=== RUN   TestCourseReview
+=== RUN   TestCourseReview/approved
+    workflow_test.go:61: status=3 moderator=mod-1 error=<nil>
+=== RUN   TestCourseReview/reason
+    workflow_test.go:61: status=4 moderator=mod-1 error=<nil>
+=== RUN   TestCourseReview/empty
+    workflow_test.go:61: status=2 moderator=mod-1 error=rejection reason is required
+=== RUN   TestCourseReview/deployment
+    workflow_test.go:61: status=2 moderator=mod-1 error=project deployment failed: project deployment failed
+=== RUN   TestCourseReview/repeat
+    workflow_test.go:61: status=3 moderator=mod-1 error=invalid status transition
+=== RUN   TestCourseReview/second_moderator
+    workflow_test.go:61: status=2 moderator=mod-1 error=ModerationService.ClaimRequest: request already claimed by another moderator
+--- PASS: TestCourseReview (0.00s)
+    --- PASS: TestCourseReview/approved (0.00s)
+    --- PASS: TestCourseReview/reason (0.00s)
+    --- PASS: TestCourseReview/empty (0.00s)
+    --- PASS: TestCourseReview/deployment (0.00s)
+    --- PASS: TestCourseReview/repeat (0.00s)
+    --- PASS: TestCourseReview/second_moderator (0.00s)
+PASS
+ok  	github.com/Be4Die/game-developer-hub/moderation/internal/service	0.003s

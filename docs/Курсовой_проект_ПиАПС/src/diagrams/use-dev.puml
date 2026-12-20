@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 15
+skinparam ranksep 88
+actor "Разработчик" as U
+rectangle "Подготовка игры" {
+usecase "Просмотреть журнал сервера" as G5
+usecase "Настроить запуск серверов" as G4
+usecase "Подать версию на проверку" as G3
+usecase "Проверить игру в песочнице" as G2
+usecase "Загрузить сборку" as G1
+usecase "Вести карточку проекта" as G0
+}
+U -- G5
+U -- G4
+U -- G3
+U -- G2
+U -- G1
+U -- G0
+@enduml

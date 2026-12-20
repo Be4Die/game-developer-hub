@@ -1,0 +1,19 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 15
+skinparam ranksep 88
+actor "Администратор" as U
+rectangle "Управление площадкой" {
+usecase "Проверить состояние узлов" as G4
+usecase "Сверить снимок с обращением" as G3
+usecase "Найти решение по проекту" as G2
+usecase "Ограничить доступ к кабинету" as G1
+usecase "Назначить роль пользователю" as G0
+}
+U -- G4
+U -- G3
+U -- G2
+U -- G1
+U -- G0
+@enduml

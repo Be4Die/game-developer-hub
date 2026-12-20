@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1710" height="1192" viewBox="0 0 1710 1192" font-family="Times New Roman" xml:space="preserve">
+<rect x="6" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="7" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Сеанс доступа</text>
+<path d="M6 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="82.83333333333333" text-anchor="start" font-size="26" font-weight="400">Код сеанса</text>
+<text x="17" y="132.5" text-anchor="start" font-size="26" font-weight="400">Пользователь</text>
+<text x="17" y="182.16666666666669" text-anchor="start" font-size="26" font-weight="400">Срок действия</text>
+<rect x="438" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="439" y="7" width="350" height="42" fill="#efefef"/>
+<text x="614.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Пользователь</text>
+<path d="M438 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="449" y="76.625" text-anchor="start" font-size="26" font-weight="400">Код пользователя</text>
+<text x="449" y="113.875" text-anchor="start" font-size="26" font-weight="400">Электронная почта</text>
+<text x="449" y="151.125" text-anchor="start" font-size="26" font-weight="400">Роль</text>
+<text x="449" y="188.375" text-anchor="start" font-size="26" font-weight="400">Состояние</text>
+<rect x="870" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="871" y="7" width="350" height="42" fill="#efefef"/>
+<text x="1046.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Участие в проекте</text>
+<path d="M870 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="881" y="76.625" text-anchor="start" font-size="26" font-weight="400">Код участия</text>
+<text x="881" y="113.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="881" y="151.125" text-anchor="start" font-size="26" font-weight="400">Пользователь</text>
+<text x="881" y="188.375" text-anchor="start" font-size="26" font-weight="400">Права</text>
+<rect x="1302" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1303" y="7" width="350" height="42" fill="#efefef"/>
+<text x="1478.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Черновик</text>
+<path d="M1302 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1313" y="82.83333333333333" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="1313" y="132.5" text-anchor="start" font-size="26" font-weight="400">Название</text>
+<text x="1313" y="182.16666666666669" text-anchor="start" font-size="26" font-weight="400">Активная версия</text>
+<rect x="6" y="311" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="312" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="342.0" text-anchor="middle" font-size="28" font-weight="700">Релиз</text>
+<path d="M6 355h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="381.625" text-anchor="start" font-size="26" font-weight="400">Код релиза</text>
+<text x="17" y="418.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="17" y="456.125" text-anchor="start" font-size="26" font-weight="400">Версия</text>
+<text x="17" y="493.375" text-anchor="start" font-size="26" font-weight="400">Признак актуальности</text>
+<rect x="438" y="311" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="439" y="312" width="350" height="42" fill="#efefef"/>
+<text x="614.0" y="342.0" text-anchor="middle" font-size="28" font-weight="700">Проект</text>
+<path d="M438 355h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="449" y="381.625" text-anchor="start" font-size="26" font-weight="400">Код проекта</text>
+<text x="449" y="418.875" text-anchor="start" font-size="26" font-weight="400">Владелец</text>
+<text x="449" y="456.125" text-anchor="start" font-size="26" font-weight="400">Состояние</text>
+<text x="449" y="493.375" text-anchor="start" font-size="26" font-weight="400">Признак проверки</text>
+<rect x="870" y="311" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="871" y="312" width="350" height="42" fill="#efefef"/>
+<text x="1046.0" y="342.0" text-anchor="middle" font-size="28" font-weight="700">Клиентская сборка</text>
+<path d="M870 355h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="881" y="381.625" text-anchor="start" font-size="26" font-weight="400">Код сборки</text>
+<text x="881" y="418.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="881" y="456.125" text-anchor="start" font-size="26" font-weight="400">Версия</text>
+<text x="881" y="493.375" text-anchor="start" font-size="26" font-weight="400">Путь к архиву</text>
+<rect x="1302" y="311" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1303" y="312" width="350" height="42" fill="#efefef"/>
+<text x="1478.0" y="342.0" text-anchor="middle" font-size="28" font-weight="700">Политика игры</text>
+<path d="M1302 355h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1313" y="387.8333333333333" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="1313" y="437.5" text-anchor="start" font-size="26" font-weight="400">Режим запуска</text>
+<text x="1313" y="487.1666666666667" text-anchor="start" font-size="26" font-weight="400">Целевое число копий</text>
+<rect x="6" y="616" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="617" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="647.0" text-anchor="middle" font-size="28" font-weight="700">Аудит-снимок</text>
+<path d="M6 660h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="686.625" text-anchor="start" font-size="26" font-weight="400">Код снимка</text>
+<text x="17" y="723.875" text-anchor="start" font-size="26" font-weight="400">Заявка</text>
+<text x="17" y="761.125" text-anchor="start" font-size="26" font-weight="400">Результат</text>
+<text x="17" y="798.375" text-anchor="start" font-size="26" font-weight="400">Данные проверки</text>
+<rect x="438" y="616" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="439" y="617" width="350" height="42" fill="#efefef"/>
+<text x="614.0" y="647.0" text-anchor="middle" font-size="28" font-weight="700">Заявка</text>
+<path d="M438 660h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="449" y="686.625" text-anchor="start" font-size="26" font-weight="400">Код заявки</text>
+<text x="449" y="723.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="449" y="761.125" text-anchor="start" font-size="26" font-weight="400">Состояние</text>
+<text x="449" y="798.375" text-anchor="start" font-size="26" font-weight="400">Данные при подаче</text>
+<rect x="870" y="616" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="871" y="617" width="350" height="42" fill="#efefef"/>
+<text x="1046.0" y="647.0" text-anchor="middle" font-size="28" font-weight="700">Сообщение</text>
+<path d="M870 660h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="881" y="686.625" text-anchor="start" font-size="26" font-weight="400">Код сообщения</text>
+<text x="881" y="723.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="881" y="761.125" text-anchor="start" font-size="26" font-weight="400">Заявка, если есть</text>
+<text x="881" y="798.375" text-anchor="start" font-size="26" font-weight="400">Текст</text>
+<rect x="1302" y="616" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1303" y="617" width="350" height="42" fill="#efefef"/>
+<text x="1478.0" y="647.0" text-anchor="middle" font-size="28" font-weight="700">Вложение</text>
+<path d="M1302 660h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1313" y="692.8333333333334" text-anchor="start" font-size="26" font-weight="400">Код вложения</text>
+<text x="1313" y="742.5" text-anchor="start" font-size="26" font-weight="400">Сообщение, если есть</text>
+<text x="1313" y="792.1666666666666" text-anchor="start" font-size="26" font-weight="400">Имя файла</text>
+<rect x="6" y="921" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="922" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="952.0" text-anchor="middle" font-size="28" font-weight="700">Узел</text>
+<path d="M6 965h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="997.8333333333334" text-anchor="start" font-size="26" font-weight="400">Код узла</text>
+<text x="17" y="1047.5" text-anchor="start" font-size="26" font-weight="400">Адрес</text>
+<text x="17" y="1097.1666666666667" text-anchor="start" font-size="26" font-weight="400">Состояние</text>
+<rect x="438" y="921" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="439" y="922" width="350" height="42" fill="#efefef"/>
+<text x="614.0" y="952.0" text-anchor="middle" font-size="28" font-weight="700">Экземпляр сервера</text>
+<path d="M438 965h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="449" y="991.625" text-anchor="start" font-size="26" font-weight="400">Код экземпляра</text>
+<text x="449" y="1028.875" text-anchor="start" font-size="26" font-weight="400">Узел</text>
+<text x="449" y="1066.125" text-anchor="start" font-size="26" font-weight="400">Серверная сборка</text>
+<text x="449" y="1103.375" text-anchor="start" font-size="26" font-weight="400">Порт узла</text>
+<rect x="870" y="921" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="871" y="922" width="350" height="42" fill="#efefef"/>
+<text x="1046.0" y="952.0" text-anchor="middle" font-size="28" font-weight="700">Серверная сборка</text>
+<path d="M870 965h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="881" y="991.625" text-anchor="start" font-size="26" font-weight="400">Код сборки</text>
+<text x="881" y="1028.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="881" y="1066.125" text-anchor="start" font-size="26" font-weight="400">Версия</text>
+<text x="881" y="1103.375" text-anchor="start" font-size="26" font-weight="400">Образ</text>
+<rect x="1302" y="921" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1303" y="922" width="350" height="42" fill="#efefef"/>
+<text x="1478.0" y="952.0" text-anchor="middle" font-size="28" font-weight="700">Квота площадки</text>
+<path d="M1302 965h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1313" y="991.625" text-anchor="start" font-size="26" font-weight="400">Код квоты</text>
+<text x="1313" y="1028.875" text-anchor="start" font-size="26" font-weight="400">Проект</text>
+<text x="1313" y="1066.125" text-anchor="start" font-size="26" font-weight="400">Предел экземпляров</text>
+<text x="1313" y="1103.375" text-anchor="start" font-size="26" font-weight="400">Признак действия</text>
+<path d="M438 96 L358 96" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M428.0 107.0 L428.0 85.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M418.0 107.0 L418.0 85.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M358.0 85.0 L378.0 96.0 358.0 107.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="388.0" cy="96.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M790 96 L870 96" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M800.0 85.0 L800.0 107.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M810.0 85.0 L810.0 107.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M870.0 107.0 L850.0 96.0 870.0 85.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="840.0" cy="96.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M438 401 L358 401" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M428.0 412.0 L428.0 390.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M418.0 412.0 L418.0 390.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M358.0 390.0 L378.0 401.0 358.0 412.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="388.0" cy="401.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M790 401 L870 401" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M800.0 390.0 L800.0 412.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M810.0 390.0 L810.0 412.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M870.0 412.0 L850.0 401.0 870.0 390.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="840.0" cy="401.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M438 706 L358 706" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M428.0 717.0 L428.0 695.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M418.0 717.0 L418.0 695.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M368.0 695.0 L368.0 717.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="388.0" cy="706.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M790 706 L870 706" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M800.0 695.0 L800.0 717.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="820.0" cy="706.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M870.0 717.0 L850.0 706.0 870.0 695.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="840.0" cy="706.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M1222 706 L1302 706" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1232.0 695.0 L1232.0 717.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1252.0" cy="706.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M1302.0 717.0 L1282.0 706.0 1302.0 695.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1272.0" cy="706.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M358 1011 L438 1011" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M368.0 1000.0 L368.0 1022.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M378.0 1000.0 L378.0 1022.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M438.0 1022.0 L418.0 1011.0 438.0 1000.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="408.0" cy="1011.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M870 1011 L790 1011" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M860.0 1022.0 L860.0 1000.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M850.0 1022.0 L850.0 1000.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M790.0 1000.0 L810.0 1011.0 790.0 1022.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="820.0" cy="1011.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M560 199 L560 311" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M571.0 209.0 L549.0 209.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M571.0 219.0 L549.0 219.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M549.0 311.0 L560.0 291.0 571.0 311.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="560.0" cy="281.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M525 504 L525 616" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M536.0 514.0 L514.0 514.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M536.0 524.0 L514.0 524.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M514.0 616.0 L525.0 596.0 536.0 616.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="525.0" cy="586.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M647 311 L647 239 L976 239 L976 199" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M636.0 301.0 L658.0 301.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M636.0 291.0 L658.0 291.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M987.0 199.0 L976.0 219.0 965.0 199.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="976.0" cy="229.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M738 311 L738 255 L1415 255 L1415 199" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M727.0 301.0 L749.0 301.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M727.0 291.0 L749.0 291.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1426.0 209.0 L1404.0 209.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1426.0 219.0 L1404.0 219.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M780 311 L780 271 L1530 271 L1530 311" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M769.0 301.0 L791.0 301.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M769.0 291.0 L791.0 291.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1519.0 301.0 L1541.0 301.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1530.0" cy="281.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M630 504 L630 576 L1045 576 L1045 616" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M641.0 514.0 L619.0 514.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M641.0 524.0 L619.0 524.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1034.0 616.0 L1045.0 596.0 1056.0 616.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1045.0" cy="586.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M735 504 L735 560 L1682 560 L1682 850 L1050 850 L1050 921" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M746.0 514.0 L724.0 514.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M746.0 524.0 L724.0 524.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1039.0 921.0 L1050.0 901.0 1061.0 921.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1050.0" cy="891.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M780 504 L780 544 L1702 544 L1702 875 L1516 875 L1516 921" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M791.0 514.0 L769.0 514.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M791.0 524.0 L769.0 524.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1505.0 911.0 L1527.0 911.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1516.0" cy="891.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="855" y="1165" text-anchor="middle" font-size="26" font-weight="400">Двойная черта — один      Круг и черта — ноль или один      Круг и три луча — ноль или много      Пунктир — связь доменов</text>
+</svg>

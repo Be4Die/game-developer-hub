@@ -1,0 +1,10 @@
+{
+  "name": "welwise-course-project",
+  "private": true,
+  "scripts": { "build": "bash build.sh" },
+  "dependencies": {
+    "docx": "9.5.1",
+    "pptxgenjs": "4.0.1",
+    "jszip": "3.10.2"
+  }
+}

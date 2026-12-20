@@ -1,0 +1,12 @@
+skinparam defaultFontName Times New Roman
+skinparam DefaultFontSize 19
+skinparam ArrowFontSize 17
+skinparam dpi 192
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultTextAlignment center
+skinparam nodesep 33
+skinparam ranksep 44
+skinparam ArrowThickness 1.4
+skinparam roundcorner 5

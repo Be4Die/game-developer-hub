@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1070" viewBox="0 0 1600 1070">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+<g text-anchor="middle" font-family="Times New Roman, serif" font-size="33" fill="black">
+<rect x="3" y="3" width="1594" height="60" rx="7" fill="#ebebeb" stroke="black" stroke-width="2"/>
+<text x="800.0" y="44.0" font-weight="bold">Общие разделы кабинета после входа</text>
+<path d="M595 63 V87" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="440" y="88" width="310" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="595.0" y="130.0" font-weight="normal">Профиль</text>
+<path d="M1005 63 V87" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="850" y="88" width="310" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1005.0" y="130.0" font-weight="normal">Документация</text>
+<rect x="3" y="180" width="630" height="65" rx="7" fill="#ebebeb" stroke="black" stroke-width="2"/>
+<text x="318.0" y="223.5" font-weight="bold">Разработчик</text>
+<path d="M25 245 V296.0 H58" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="59" y="265" width="574" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="346.0" y="307.0" font-weight="normal">Проекты</text>
+<path d="M81 327 V378.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="347" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="389.0" font-weight="normal">Э1. Черновик проекта</text>
+<path d="M81 378.0 V460.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="429" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="471.0" font-weight="normal">Э2. Песочница</text>
+<path d="M81 460.0 V542.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="511" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="553.0" font-weight="normal">Э5. Опубликованная версия</text>
+<path d="M81 542.0 V624.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="593" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="635.0" font-weight="normal">Покупки</text>
+<path d="M81 624.0 V706.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="675" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="717.0" font-weight="normal">Статистика</text>
+<path d="M81 706.0 V788.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="757" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="799.0" font-weight="normal">Доступ</text>
+<path d="M81 788.0 V870.0 H114" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="115" y="839" width="518" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="374.0" y="881.0" font-weight="normal">Серверы</text>
+<path d="M137 901 V952.0 H170" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="171" y="921" width="462" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="402.0" y="963.0" font-weight="normal">Сборки</text>
+<path d="M137 952.0 V1034.0 H170" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="171" y="1003" width="462" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="402.0" y="1045.0" font-weight="normal">Экземпляры</text>
+<rect x="668" y="180" width="473" height="65" rx="7" fill="#ebebeb" stroke="black" stroke-width="2"/>
+<text x="904.5" y="223.5" font-weight="bold">Модератор и администратор</text>
+<path d="M690 245 V296.0 H723" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="724" y="265" width="417" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="932.5" y="307.0" font-weight="normal">Каталог</text>
+<path d="M690 296.0 V378.0 H723" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="724" y="347" width="417" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="932.5" y="389.0" font-weight="normal">Э3. Очередь заявок</text>
+<path d="M746 409 V478.0 H779" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="780" y="429" width="361" height="98" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="960.5" y="471.0" font-weight="normal">Э4. Проверка</text>
+<text x="960.5" y="507.0" font-weight="normal">и чат проекта</text>
+<path d="M690 378.0 V578.0 H723" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="724" y="547" width="417" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="932.5" y="589.0" font-weight="normal">Чаты</text>
+<path d="M690 578.0 V660.0 H723" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="724" y="629" width="417" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="932.5" y="671.0" font-weight="normal">Э6. Журнал решений</text>
+<path d="M746 691 V742.0 H779" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="780" y="711" width="361" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="960.5" y="753.0" font-weight="normal">Снимок решения</text>
+<rect x="1175" y="180" width="422" height="65" rx="7" fill="#ebebeb" stroke="black" stroke-width="2"/>
+<text x="1386.0" y="223.5" font-weight="bold">Администратор</text>
+<path d="M1197 245 V296.0 H1230" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1231" y="265" width="366" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1414.0" y="307.0" font-weight="normal">Разработчики</text>
+<path d="M1197 296.0 V378.0 H1230" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1231" y="347" width="366" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1414.0" y="389.0" font-weight="normal">Модераторы</text>
+<path d="M1253 409 V478.0 H1286" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1287" y="429" width="310" height="98" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1442.0" y="471.0" font-weight="normal">Карточка</text>
+<text x="1442.0" y="507.0" font-weight="normal">модератора</text>
+<rect x="1175" y="603" width="422" height="101" rx="7" fill="#ebebeb" stroke="black" stroke-width="2"/>
+<text x="1386.0" y="646.5" font-weight="bold">Разработчик</text>
+<text x="1386.0" y="682.5" font-weight="bold">и администратор</text>
+<path d="M1197 704 V755.0 H1230" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1231" y="724" width="366" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1414.0" y="766.0" font-weight="normal">Узлы</text>
+<path d="M1253 786 V837.0 H1286" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1287" y="806" width="310" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="1442.0" y="848.0" font-weight="normal">Карточка узла</text>
+<path d="M633 1034 H682" fill="none" stroke="black" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="684" y="1003" width="457" height="62" rx="7" fill="white" stroke="black" stroke-width="2"/>
+<text x="912.5" y="1045.0" font-weight="normal">Карточка экземпляра</text>
+</g></svg>

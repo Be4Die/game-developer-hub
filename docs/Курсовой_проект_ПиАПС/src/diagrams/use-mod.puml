@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 15
+skinparam ranksep 88
+actor "Модератор" as U
+rectangle "Рассмотрение заявок" {
+usecase "Отклонить с обоснованием" as G5
+usecase "Одобрить выпуск" as G4
+usecase "Обсудить замечания с автором" as G3
+usecase "Испытать заявленную версию" as G2
+usecase "Взять заявку в работу" as G1
+usecase "Выбрать заявку из очереди" as G0
+}
+U -- G5
+U -- G4
+U -- G3
+U -- G2
+U -- G1
+U -- G0
+@enduml

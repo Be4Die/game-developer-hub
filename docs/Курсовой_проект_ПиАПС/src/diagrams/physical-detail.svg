@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="510" viewBox="0 0 1260 510" font-family="Times New Roman" xml:space="preserve">
+<rect x="6" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="7" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">project_drafts</text>
+<path d="M6 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="82.83333333333333" text-anchor="start" font-size="26" font-weight="400">PK FK project_id  bigint</text>
+<text x="17" y="132.5" text-anchor="start" font-size="26" font-weight="400">title_ru  varchar(50)</text>
+<text x="17" y="182.16666666666669" text-anchor="start" font-size="26" font-weight="400">active_build_version  text</text>
+<rect x="454" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="455" y="7" width="350" height="42" fill="#efefef"/>
+<text x="630.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">projects</text>
+<path d="M454 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="465" y="76.625" text-anchor="start" font-size="26" font-weight="400">PK id  bigint</text>
+<text x="465" y="113.875" text-anchor="start" font-size="26" font-weight="400">owner_id  text</text>
+<text x="465" y="151.125" text-anchor="start" font-size="26" font-weight="400">status  smallint</text>
+<text x="465" y="188.375" text-anchor="start" font-size="26" font-weight="400">is_under_review  boolean</text>
+<rect x="902" y="6" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="903" y="7" width="350" height="42" fill="#efefef"/>
+<text x="1078.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">project_builds</text>
+<path d="M902 50h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="913" y="76.625" text-anchor="start" font-size="26" font-weight="400">PK id  bigint</text>
+<text x="913" y="113.875" text-anchor="start" font-size="26" font-weight="400">FK project_id  bigint</text>
+<text x="913" y="151.125" text-anchor="start" font-size="26" font-weight="400">version  text</text>
+<text x="913" y="188.375" text-anchor="start" font-size="26" font-weight="400">file_path  text</text>
+<rect x="6" y="309" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="310" width="350" height="42" fill="#efefef"/>
+<text x="182.0" y="340.0" text-anchor="middle" font-size="28" font-weight="700">moderation_snapshots</text>
+<path d="M6 353h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="379.625" text-anchor="start" font-size="26" font-weight="400">PK id  bigint</text>
+<text x="17" y="416.875" text-anchor="start" font-size="26" font-weight="400">FK U request_id  bigint</text>
+<text x="17" y="454.125" text-anchor="start" font-size="26" font-weight="400">status  smallint</text>
+<text x="17" y="491.375" text-anchor="start" font-size="26" font-weight="400">snapshot_json  jsonb</text>
+<rect x="454" y="309" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="455" y="310" width="350" height="42" fill="#efefef"/>
+<text x="630.0" y="340.0" text-anchor="middle" font-size="28" font-weight="700">moderation_requests</text>
+<path d="M454 353h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="465" y="379.625" text-anchor="start" font-size="26" font-weight="400">PK id  bigint</text>
+<text x="465" y="416.875" text-anchor="start" font-size="26" font-weight="400">project_id  bigint</text>
+<text x="465" y="454.125" text-anchor="start" font-size="26" font-weight="400">status  smallint</text>
+<text x="465" y="491.375" text-anchor="start" font-size="26" font-weight="400">snapshot_meta  jsonb</text>
+<rect x="902" y="309" width="352" height="193" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="903" y="310" width="350" height="42" fill="#efefef"/>
+<text x="1078.0" y="340.0" text-anchor="middle" font-size="28" font-weight="700">moderation_messages</text>
+<path d="M902 353h352" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="913" y="379.625" text-anchor="start" font-size="26" font-weight="400">PK id  bigint</text>
+<text x="913" y="416.875" text-anchor="start" font-size="26" font-weight="400">project_id  bigint</text>
+<text x="913" y="454.125" text-anchor="start" font-size="26" font-weight="400">FK request_id  bigint</text>
+<text x="913" y="491.375" text-anchor="start" font-size="26" font-weight="400">content  text</text>
+<path d="M454 100 L358 100" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M444.0 111.0 L444.0 89.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M434.0 111.0 L434.0 89.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M368.0 89.0 L368.0 111.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="388.0" cy="100.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M806 100 L902 100" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M816.0 89.0 L816.0 111.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M826.0 89.0 L826.0 111.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M902.0 111.0 L882.0 100.0 902.0 89.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="872.0" cy="100.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M630 199 L630 309" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M641.0 209.0 L619.0 209.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M641.0 219.0 L619.0 219.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M619.0 309.0 L630.0 289.0 641.0 309.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="630.0" cy="279.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M737 199 L737 250 L1078 250 L1078 309" fill="none" stroke="#181818" stroke-width="2.3" stroke-dasharray="11 7"/>
+<path d="M748.0 209.0 L726.0 209.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M748.0 219.0 L726.0 219.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1067.0 309.0 L1078.0 289.0 1089.0 309.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1078.0" cy="279.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M454 400 L358 400" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M444.0 411.0 L444.0 389.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M434.0 411.0 L434.0 389.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M368.0 389.0 L368.0 411.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="388.0" cy="400.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M806 400 L902 400" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M816.0 389.0 L816.0 411.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="836.0" cy="400.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M902.0 411.0 L882.0 400.0 902.0 389.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="872.0" cy="400.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+</svg>

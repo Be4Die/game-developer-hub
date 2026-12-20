@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1758" height="740" viewBox="0 0 1758 740" font-family="Times New Roman" xml:space="preserve">
+<rect x="6" y="6" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="7" width="298" height="42" fill="#efefef"/>
+<text x="156.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Разработчик</text>
+<path d="M6 50h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="84.0" text-anchor="start" font-size="26" font-weight="400">Имя или студия</text>
+<text x="17" y="136.0" text-anchor="start" font-size="26" font-weight="400">Контакт для связи</text>
+<rect x="488" y="6" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="489" y="7" width="298" height="42" fill="#efefef"/>
+<text x="638.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Проект</text>
+<path d="M488 50h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="499" y="84.0" text-anchor="start" font-size="26" font-weight="400">Название и описание</text>
+<text x="499" y="136.0" text-anchor="start" font-size="26" font-weight="400">Жанр и режим игры</text>
+<rect x="970" y="6" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="971" y="7" width="298" height="42" fill="#efefef"/>
+<text x="1120.0" y="37.0" text-anchor="middle" font-size="28" font-weight="700">Серверная сборка</text>
+<path d="M970 50h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="981" y="84.0" text-anchor="start" font-size="26" font-weight="400">Номер версии</text>
+<text x="981" y="136.0" text-anchor="start" font-size="26" font-weight="400">Образ и порт</text>
+<rect x="1452" y="6" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1453" y="7" width="298" height="42" fill="#efefef"/>
+<text x="1602.0" y="37.0" text-anchor="middle" font-size="27" font-weight="700">Вычислительный узел</text>
+<path d="M1452 50h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1463" y="84.0" text-anchor="start" font-size="26" font-weight="400">Адрес</text>
+<text x="1463" y="136.0" text-anchor="start" font-size="26" font-weight="400">Доступные ресурсы</text>
+<rect x="6" y="296" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="297" width="298" height="42" fill="#efefef"/>
+<text x="156.0" y="327.0" text-anchor="middle" font-size="28" font-weight="700">Релиз</text>
+<path d="M6 340h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="374.0" text-anchor="start" font-size="26" font-weight="400">Версия и адрес</text>
+<text x="17" y="426.0" text-anchor="start" font-size="26" font-weight="400">Дата публикации</text>
+<rect x="488" y="296" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="489" y="297" width="298" height="42" fill="#efefef"/>
+<text x="638.0" y="327.0" text-anchor="middle" font-size="28" font-weight="700">Клиентская сборка</text>
+<path d="M488 340h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="499" y="374.0" text-anchor="start" font-size="26" font-weight="400">Номер версии</text>
+<text x="499" y="426.0" text-anchor="start" font-size="26" font-weight="400">Архив и размер</text>
+<rect x="970" y="296" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="971" y="297" width="298" height="42" fill="#efefef"/>
+<text x="1120.0" y="327.0" text-anchor="middle" font-size="28" font-weight="700">Экземпляр сервера</text>
+<path d="M970 340h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="981" y="374.0" text-anchor="start" font-size="26" font-weight="400">Адрес и порт</text>
+<text x="981" y="426.0" text-anchor="start" font-size="26" font-weight="400">Число свободных мест</text>
+<rect x="1452" y="296" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1453" y="297" width="298" height="42" fill="#efefef"/>
+<text x="1602.0" y="327.0" text-anchor="middle" font-size="28" font-weight="700">Игровой сеанс</text>
+<path d="M1452 340h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1463" y="374.0" text-anchor="start" font-size="26" font-weight="400">Начало</text>
+<text x="1463" y="426.0" text-anchor="start" font-size="26" font-weight="400">Окончание</text>
+<rect x="6" y="586" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="7" y="587" width="298" height="42" fill="#efefef"/>
+<text x="156.0" y="617.0" text-anchor="middle" font-size="28" font-weight="700">Решение</text>
+<path d="M6 630h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="17" y="664.0" text-anchor="start" font-size="26" font-weight="400">Дата и результат</text>
+<text x="17" y="716.0" text-anchor="start" font-size="26" font-weight="400">Обоснование</text>
+<rect x="488" y="586" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="489" y="587" width="298" height="42" fill="#efefef"/>
+<text x="638.0" y="617.0" text-anchor="middle" font-size="28" font-weight="700">Заявка на выпуск</text>
+<path d="M488 630h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="499" y="664.0" text-anchor="start" font-size="26" font-weight="400">Автор и дата подачи</text>
+<text x="499" y="716.0" text-anchor="start" font-size="26" font-weight="400">Состояние проверки</text>
+<rect x="970" y="586" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="971" y="587" width="298" height="42" fill="#efefef"/>
+<text x="1120.0" y="617.0" text-anchor="middle" font-size="28" font-weight="700">Модератор</text>
+<path d="M970 630h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="981" y="664.0" text-anchor="start" font-size="26" font-weight="400">Имя</text>
+<text x="981" y="716.0" text-anchor="start" font-size="26" font-weight="400">Контакт для связи</text>
+<rect x="1452" y="586" width="300" height="148" fill="white" stroke="black" stroke-width="2.4"/>
+<rect x="1453" y="587" width="298" height="42" fill="#efefef"/>
+<text x="1602.0" y="617.0" text-anchor="middle" font-size="28" font-weight="700">Игрок</text>
+<path d="M1452 630h300" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1463" y="664.0" text-anchor="start" font-size="26" font-weight="400">Имя в игре</text>
+<text x="1463" y="716.0" text-anchor="start" font-size="26" font-weight="400">Код игрока</text>
+<text x="397.0" y="60.0" text-anchor="middle" font-size="26" font-weight="400">ведёт</text>
+<path d="M306 80.0 L488 80.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M316.0 69.0 L316.0 91.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M326.0 69.0 L326.0 91.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M488.0 91.0 L468.0 80.0 488.0 69.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="458.0" cy="80.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="879.0" y="60.0" text-anchor="middle" font-size="26" font-weight="400">имеет</text>
+<path d="M788 80.0 L970 80.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M798.0 69.0 L798.0 91.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M808.0 69.0 L808.0 91.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M970.0 91.0 L950.0 80.0 970.0 69.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="940.0" cy="80.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="653.0" y="232.0" text-anchor="start" font-size="26" font-weight="400">включает</text>
+<path d="M638.0 154 L638.0 296" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M649.0 164.0 L627.0 164.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M649.0 174.0 L627.0 174.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M627.0 296.0 L638.0 276.0 649.0 296.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="638.0" cy="266.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="397.0" y="350.0" text-anchor="middle" font-size="26" font-weight="400">использует</text>
+<path d="M306 370.0 L488 370.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M306.0 359.0 L326.0 370.0 306.0 381.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="336.0" cy="370.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M478.0 381.0 L478.0 359.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M468.0 381.0 L468.0 359.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="1105.0" y="232.0" text-anchor="end" font-size="26" font-weight="400">задаёт версию</text>
+<path d="M1120.0 154 L1120.0 296" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1131.0 164.0 L1109.0 164.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1131.0 174.0 L1109.0 174.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1109.0 296.0 L1120.0 276.0 1131.0 296.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1120.0" cy="266.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="1361.0" y="350.0" text-anchor="middle" font-size="26" font-weight="400">обслуживает</text>
+<path d="M1270 370.0 L1452 370.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1280.0 359.0 L1280.0 381.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1290.0 359.0 L1290.0 381.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1452.0 381.0 L1432.0 370.0 1452.0 359.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1422.0" cy="370.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="1617.0" y="522.0" text-anchor="start" font-size="26" font-weight="400">участвует в</text>
+<path d="M1602.0 586 L1602.0 444" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1591.0 586.0 L1602.0 566.0 1613.0 586.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1602.0" cy="556.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M1613.0 444.0 L1602.0 464.0 1591.0 444.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1602.0" cy="474.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="879.0" y="640.0" text-anchor="middle" font-size="26" font-weight="400">проверяет</text>
+<path d="M970 660.0 L788 660.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M960.0 671.0 L960.0 649.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="940.0" cy="660.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M788.0 649.0 L808.0 660.0 788.0 671.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="818.0" cy="660.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="397.0" y="640.0" text-anchor="middle" font-size="26" font-weight="400">получает</text>
+<path d="M488 660.0 L306 660.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M478.0 671.0 L478.0 649.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M468.0 671.0 L468.0 649.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M316.0 649.0 L316.0 671.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="336.0" cy="660.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="653.0" y="522.0" text-anchor="start" font-size="26" font-weight="400">указывает</text>
+<path d="M638.0 586 L638.0 444" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M627.0 586.0 L638.0 566.0 649.0 586.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="638.0" cy="556.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M649.0 454.0 L627.0 454.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M649.0 464.0 L627.0 464.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<text x="171.0" y="522.0" text-anchor="start" font-size="26" font-weight="400">разрешает</text>
+<path d="M156.0 586 L156.0 444" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M145.0 576.0 L167.0 576.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M145.0 566.0 L167.0 566.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M167.0 454.0 L145.0 454.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="156.0" cy="474.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<path d="M1524 154 L1524 225.0 L1216 225.0 L1216 296" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1535.0 164.0 L1513.0 164.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1535.0 174.0 L1513.0 174.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<path d="M1205.0 296.0 L1216.0 276.0 1227.0 296.0" fill="none" stroke="#181818" stroke-width="2.3" />
+<circle cx="1216.0" cy="266.0" r="8" fill="white" stroke="black" stroke-width="2.2"/>
+<text x="1361.0" y="213.0" text-anchor="middle" font-size="26" font-weight="400">размещает</text>
+</svg>

@@ -1,0 +1,19 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 15
+skinparam ranksep 88
+actor "Игрок" as U
+rectangle "Подключение через клиент игры" {
+usecase "Покинуть очередь" as G4
+usecase "Получить адрес по резерву" as G3
+usecase "Узнать позицию в очереди" as G2
+usecase "Встать в очередь" as G1
+usecase "Найти сервер со свободным местом" as G0
+}
+U -- G4
+U -- G3
+U -- G2
+U -- G1
+U -- G0
+@enduml

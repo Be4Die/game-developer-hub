@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Разработчик" as D
+actor Модератор as M
+actor Администратор as A
+rectangle "Публикация веб-игры" {
+usecase "Передать версию\nна проверку" as submit
+usecase "Испытать сборку\nв песочнице" as test
+usecase "Рассмотреть заявку" as review
+usecase "Сообщить причину\nотказа" as reason
+usecase "Проверить историю\nрешений" as history
+}
+D -- submit
+submit ..> test : <<include>>
+M -- review
+M -- history
+A -- history
+review ..> test : <<include>>
+review <.. reason : <<extend>>\n[отказ]
+@enduml
