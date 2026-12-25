@@ -5,7 +5,7 @@ const R = 'build/rot/';
 const full = { maxH: 232 };
 const first = { maxH: 211 }; // первый рисунок под заголовком приложения
 
-const tzPages = Array.from({ length: 9 }, (_, i) => ({ t: 'img', file: `build/tz/p-${i + 1}`, w: 160, maxH: i === 0 ? 215 : 240, pageBreak: i > 0 }));
+const tzPages = Array.from({ length: 10 }, (_, i) => ({ t: 'img', file: `build/tz/p-${i + 1}`, w: 160, maxH: i === 0 ? 215 : 240, pageBreak: i > 0 }));
 
 module.exports = [
   app('tz', 'Техническое задание'),

@@ -24,7 +24,12 @@ function prepareAssets() {
   // страницы технического задания для приложения
   const tz = path.join(WORK, 'tz');
   fs.mkdirSync(tz, { recursive: true });
+  for (const f of fs.readdirSync(tz)) if (/^p-\d+\.png$/.test(f)) fs.unlinkSync(path.join(tz, f));
   execFileSync('pdftoppm', ['-r', '150', '-png', path.join(ROOT, '..', '..', 'Техническое_Задание_ВУЗ.pdf'), path.join(tz, 'p')]);
+  for (const f of fs.readdirSync(tz)) {
+    const m = /^p-0+(\d+)\.png$/.exec(f);
+    if (m) fs.renameSync(path.join(tz, f), path.join(tz, `p-${m[1]}.png`));
+  }
 }
 
 // ───────────────────────── источники и содержание ─────────────────────────
