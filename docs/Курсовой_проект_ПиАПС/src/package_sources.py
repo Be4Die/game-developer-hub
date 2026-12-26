@@ -6,13 +6,13 @@ docs = src.parents[1]
 g = docs/'explanatory-note/src/diagrams'
 with ZipFile(src.parent/'Схемы_и_проверки_КП.zip', 'w', compression=ZIP_DEFLATED) as z:
     for f in sorted((src/'diagrams').iterdir()):
-        if f.suffix in ('.puml','.iuml','.svg'):
+        if f.suffix in ('.puml','.iuml','.svg') and f.stem not in {'physical','physical-detail'}:
             z.write(f,'diagrams/'+f.name)
     for f in [g/'print/landscape-as-is.svg',g/'org.svg',g/'dfd-context.svg',g/'dfd-0.svg',docs/'c4/context.svg']:
         z.write(f,'diagrams/'+f.name)
-    for service in ('sso','project-manager','moderation','orchestrator'):
-        rel=Path('src')/service/'migrations/init.sql'
-        z.write(docs.parent/rel,rel.as_posix())
+    for f in sorted(g.glob('wf-*.png')):
+        z.write(f,'prototypes/'+f.name)
+    z.writestr('prototypes/wf_gen.cjs',(g/'wf_gen.cjs').read_text().replace('/home/michael/Projects/game-developer-hub/src/frontend/node_modules/playwright-core','playwright-core'))
     contracts = docs.parent/'src/protos'
     for f in sorted(contracts.rglob('*.proto')):
         z.write(f,'src/protos/'+f.relative_to(contracts).as_posix())
@@ -34,13 +34,13 @@ with ZipFile(src.parent/'Схемы_и_проверки_КП.zip', 'w', compress
 П5.1–П5.4 — use-dev, use-mod, use-admin, use-player. П5.5 — sequence.
 П6.1 и П6.2 — dfd-context и dfd-0.
 П7.1 — deployment.
-П8.1 и П8.2 — logical.svg и physical.svg.
+П8.1 — logical.svg. Характеристики сущностей приведены в таблицах П8.1–П8.4.
 Таблицы П9.1–П9.8 составлены по описаниям сообщений в src/protos.
-П10.1–П10.6 — демонстрационные экраны внутри записки и презентации.
-П10.7–П10.9 — flow-dev, flow-mod, flow-admin. П10.10 — screens.svg.
+П10.1–П10.8 — эскизы интерфейсов в каталоге prototypes.
+П10.9–П10.11 — flow-dev, flow-mod, flow-admin. П10.12 — screens.svg.
 
-Укрупнённые фрагменты для слайдов 15 и 16 находятся в logical-detail.svg и physical-detail.svg. В таблице П9.3 приведены примеры перехода от предметных понятий к полям базы данных.
-Для проверки даталогической модели в подкаталогах src четырёх сервисов приведены файлы migrations/init.sql. Они описывают схему базы данных. Запускать их для просмотра диаграмм не требуется.
+Для слайда 20 используются state.puml и state-project.puml.
+Укрупнённый фрагмент логической модели выпуска версии находится в logical-detail.svg.
 В src/protos собраны описания программных интерфейсов к подразделу 1.3.7. Пути HTTP заданы аннотациями google.api.http. Обработчики потоковой загрузки описаны в src/gateway/uploads.go основного репозитория.
 
 Каталог checks содержит модульные проверки переходов заявки и протокол выполнения. Для повторного запуска нужны Go, Bash, Python 3 и локальная копия game-developer-hub версии 892508c с зависимостями модуля moderation.

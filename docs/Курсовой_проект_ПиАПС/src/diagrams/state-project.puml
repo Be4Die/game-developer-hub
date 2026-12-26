@@ -1,0 +1,19 @@
+@startuml
+!include style.iuml
+hide empty description
+skinparam StateFontName Liberation Serif
+skinparam ArrowFontName Liberation Serif
+skinparam StateFontSize 21
+skinparam ranksep 52
+state "Черновик" as D
+state "На модерации" as M
+state "Опубликован" as P
+state "Отклонён" as R
+[*] --> D
+D --> M : подать заявку
+M --> P : одобрение
+M --> R : отказ
+R --> M : повторная\nподача
+P --> D : снятие с\nпубликации
+P --> P : проверка\nобновления
+@enduml

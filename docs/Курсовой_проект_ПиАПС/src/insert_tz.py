@@ -24,6 +24,11 @@ def merge(filename):
         parts['word/numbering.xml'] = tz.read('word/numbering.xml')
     body = document.find(w+'body')
     cover, terms = [next(p for p in body if text(p)==key) for key in ('TZ_COVER','TZ_BODY')]
+    # Секция хранится в завершающем абзаце. Удаление маркера с sectPr
+    # объединит ТЗ с соседним разделом и изменит колонтитулы и нумерацию.
+    for marker in (cover, terms):
+        if marker.find('.//'+w+'sectPr') is not None:
+            raise ValueError('Разрыв раздела попал в маркер ТЗ. Проверьте версию docx в package.json (9.5.1).')
     # Исходный редактор сохраняет часть свойств вне порядка, заданного OOXML.
     # Меняем только порядок свойств без изменения их значений.
     def arrange(root, tag, order):

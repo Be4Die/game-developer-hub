@@ -1,14 +1,19 @@
 @startuml
 !include style.iuml
+hide empty description
+skinparam StateFontName Liberation Serif
+skinparam ArrowFontName Liberation Serif
+skinparam StateFontSize 21
+skinparam ranksep 36
 state "Ожидает" as P
 state "В проверке" as R
 state "Одобрена" as A
 state "Отклонена" as B
-[*] --> P : подача [данные готовы] / сохранить версию
-P --> R : взять [заявка свободна] / назначить модератора
-R --> R : одобрение [сбой размещения]\n/ показать ошибку
-R --> A : одобрение [версия размещена]\n/ записать решение
-R --> B : отказ [есть обоснование]\n/ вернуть черновик автору
+[*] --> P
+P --> R : взять в работу
+R --> R : сбой размещения
+R --> A : версия размещена
+R --> B : отказ с указанием\nпричины
 A --> [*]
 B --> [*]
 @enduml
